@@ -6,7 +6,7 @@
   <title>QUIZORA — Smart Classroom Quiz System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:ital,wght@0,400;0,700;1,400&family=Londrina+Solid:wght@400;900&display=swap" rel="stylesheet">
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -15,6 +15,7 @@
   <style>
     :root {
       --font-main: 'Balsamiq Sans', cursive, sans-serif;
+      --font-title: 'Londrina Solid', cursive, sans-serif;
       --bg-cream: #FFF9F2;
       --bg-card: #FFFFFF;
       --pastel-pink: #FFB5C2;
@@ -52,41 +53,59 @@
     header {
       background: #FFFFFF;
       border-bottom: 3px solid var(--border-soft);
-      padding: 6px 18px;
+      padding: clamp(6px, 0.8vw, 12px) clamp(14px, 1.8vw, 28px);
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
       position: sticky; top: 0; z-index: 100;
       box-shadow: 0 4px 12px rgba(74, 59, 76, 0.05);
       flex-shrink: 0;
     }
-    .header-left { display: flex; flex-direction: column; gap: 2px; min-width: 155px; }
+    .header-left { display: flex; flex-direction: column; gap: 3px; min-width: 165px; }
     .maker-badge {
       display: inline-block;
       background: var(--pastel-yellow);
       color: var(--text-main);
-      font-size: 0.72rem;
+      font-size: clamp(0.72rem, 0.85vw, 0.92rem);
       font-weight: 700;
-      padding: 2px 9px;
+      padding: 3px 11px;
       border-radius: 99px;
       width: fit-content;
       border: 2px solid #F6D860;
     }
-    .sync-status { font-size: 0.72rem; color: var(--text-muted); display: flex; align-items: center; gap: 5px; }
-    .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: #ccc; display: inline-block; }
+    .sync-status { font-size: clamp(0.7rem, 0.78vw, 0.86rem); color: var(--text-muted); display: flex; align-items: center; gap: 5px; }
+    .sync-dot { width: 9px; height: 9px; border-radius: 50%; background: #ccc; display: inline-block; }
     .sync-dot.saved { background: var(--pastel-mint-dark); }
     .sync-dot.saving { background: var(--pastel-peach-dark); animation: pulse 1s infinite; }
     .sync-dot.error { background: var(--pastel-pink-dark); }
     .header-center { text-align: center; flex: 1; }
-    .brand-title { margin: 0; font-size: 1.55rem; letter-spacing: 1px; color: var(--pastel-lavender-dark); text-shadow: 2px 2px 0 var(--pastel-pink); line-height: 1.05; }
-    .brand-sub { margin: 0; font-size: 0.68rem; font-weight: 700; color: var(--text-muted); letter-spacing: 0.4px; }
-    .header-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .brand-title {
+      margin: 0;
+      font-family: var(--font-title);
+      font-weight: 900;
+      font-size: clamp(2.1rem, 3.6vw, 3.6rem);
+      letter-spacing: 3px;
+      color: var(--pastel-lavender-dark);
+      text-shadow: 3px 3px 0 var(--pastel-pink), 5px 5px 0 rgba(74,59,76,0.08);
+      line-height: 0.95;
+    }
+    .brand-sub {
+      margin: 2px 0 0;
+      font-family: var(--font-title);
+      font-weight: 400;
+      font-size: clamp(0.85rem, 1.15vw, 1.3rem);
+      color: var(--pastel-pink-dark);
+      letter-spacing: 1.5px;
+    }
+    .header-right { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
     .btn {
       border: none; outline: none; cursor: pointer;
-      padding: 8px 13px; border-radius: var(--radius-sm);
-      font-weight: 700; font-size: 0.85rem;
+      padding: clamp(7px, 0.6vw, 11px) clamp(12px, 1vw, 18px);
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: clamp(0.82rem, 0.92vw, 1.02rem);
       transition: transform 0.12s ease, box-shadow 0.12s ease;
       display: inline-flex; align-items: center; gap: 5px;
       color: var(--text-main);
@@ -104,114 +123,128 @@
     .btn-mint-solid { background: var(--pastel-mint-dark); color: #fff; }
     .btn-peach { background: var(--pastel-peach); }
     .btn-yellow { background: var(--pastel-yellow); }
-    .btn-sm { padding: 5px 10px; font-size: 0.78rem; border-radius: 10px; }
-    .btn-xs { padding: 2px 6px; font-size: 0.68rem; border-radius: 7px; box-shadow: none; }
+    .btn-sm { padding: clamp(5px, 0.45vw, 9px) clamp(9px, 0.8vw, 15px); font-size: clamp(0.76rem, 0.85vw, 0.96rem); border-radius: 10px; }
+    .btn-xs { padding: 3px 7px; font-size: clamp(0.68rem, 0.72vw, 0.82rem); border-radius: 7px; box-shadow: none; }
     .btn-now-playing { background: linear-gradient(135deg, var(--pastel-pink-dark), var(--pastel-peach-dark)); color: #fff; animation: pulse 2s infinite; }
     @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
     .app-container {
       display: flex; flex: 1;
-      max-width: 1600px; width: 100%;
-      margin: 0 auto; padding: 10px 14px; gap: 12px;
+      width: 100%;
+      margin: 0 auto;
+      padding: clamp(8px, 1vw, 16px) clamp(12px, 1.4vw, 24px);
+      gap: clamp(10px, 1.1vw, 18px);
       min-height: 0;
     }
-    aside { width: 195px; flex-shrink: 0; display: flex; flex-direction: column; gap: 8px; }
-    .nav-card { background: var(--bg-card); border-radius: var(--radius-md); padding: 10px; border: 2px solid var(--border-soft); box-shadow: var(--shadow-kawaii); display: flex; flex-direction: column; gap: 7px; }
-    .nav-btn { width: 100%; justify-content: flex-start; padding: 9px 12px; font-size: 0.88rem; border-radius: 12px; background: var(--bg-cream); border: 2px solid transparent; }
+    aside { width: clamp(185px, 13vw, 250px); flex-shrink: 0; display: flex; flex-direction: column; gap: 10px; }
+    .nav-card { background: var(--bg-card); border-radius: var(--radius-md); padding: clamp(9px, 0.85vw, 14px); border: 2px solid var(--border-soft); box-shadow: var(--shadow-kawaii); display: flex; flex-direction: column; gap: 8px; }
+    .nav-btn { width: 100%; justify-content: flex-start; padding: clamp(9px, 0.75vw, 14px) 13px; font-size: clamp(0.86rem, 0.96vw, 1.1rem); border-radius: 12px; background: var(--bg-cream); border: 2px solid transparent; }
     .nav-btn.active { background: var(--pastel-lavender); border-color: var(--pastel-lavender-dark); color: var(--text-main); }
     main {
       flex: 1; min-width: 0;
       background: var(--bg-card);
       border-radius: var(--radius-lg);
-      padding: 14px 16px;
+      padding: clamp(12px, 1.2vw, 22px);
       border: 2px solid var(--border-soft);
       box-shadow: var(--shadow-kawaii);
       overflow-y: auto;
       display: flex; flex-direction: column;
     }
-    main.live-mode { overflow: hidden; padding: 10px 14px; }
-    .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 14px; margin-top: 10px; }
+    main.live-mode { overflow: hidden; padding: clamp(10px, 1vw, 18px); }
+    .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(clamp(250px, 20vw, 340px), 1fr)); gap: 14px; margin-top: 10px; }
     .kawaii-card { background: #FFFDFB; border: 2px solid var(--border-soft); border-radius: var(--radius-md); padding: 14px; display: flex; flex-direction: column; gap: 9px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); transition: transform 0.15s ease; }
     .kawaii-card:hover { transform: translateY(-2px); border-color: var(--pastel-lavender); }
-    .card-cover { width: 100%; height: 105px; object-fit: cover; border-radius: 12px; background: var(--pastel-lavender); }
-    input, select, textarea { font-family: var(--font-main); padding: 8px 11px; border: 2px solid var(--border-soft); border-radius: var(--radius-sm); font-size: 0.9rem; width: 100%; color: var(--text-main); background: #fff; outline: none; }
+    .card-cover { width: 100%; height: 110px; object-fit: cover; border-radius: 12px; background: var(--pastel-lavender); }
+    input, select, textarea { font-family: var(--font-main); padding: 8px 11px; border: 2px solid var(--border-soft); border-radius: var(--radius-sm); font-size: 0.92rem; width: 100%; color: var(--text-main); background: #fff; outline: none; }
     input:focus, select:focus, textarea:focus { border-color: var(--pastel-lavender-dark); }
-    label { font-weight: 700; font-size: 0.83rem; display: block; margin-bottom: 3px; color: var(--text-muted); }
+    label { font-weight: 700; font-size: 0.84rem; display: block; margin-bottom: 3px; color: var(--text-muted); }
     .modal-backdrop { position: fixed; inset: 0; background: rgba(74, 59, 76, 0.45); backdrop-filter: blur(3px); display: none; align-items: center; justify-content: center; z-index: 500; padding: 16px; }
     .modal-backdrop.open { display: flex; }
     .modal { background: #fff; border-radius: var(--radius-lg); max-width: 960px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 20px; border: 3px solid var(--pastel-lavender); box-shadow: 0 20px 50px rgba(0,0,0,0.2); }
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 2px dashed var(--border-soft); padding-bottom: 8px; }
-    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 8px; flex-shrink: 0; }
-    .badge { padding: 2px 8px; border-radius: 99px; font-size: 0.72rem; font-weight: 700; background: var(--pastel-blue); }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 10px; flex-shrink: 0; }
+    .badge { padding: 3px 10px; border-radius: 99px; font-size: clamp(0.72rem, 0.82vw, 0.94rem); font-weight: 700; background: var(--pastel-blue); }
     .badge-mint { background: var(--pastel-mint); }
     .badge-pink { background: var(--pastel-pink); }
     .badge-peach { background: var(--pastel-peach); }
     .badge-gray { background: #E9E4EC; color: #6E6473; }
     table { width: 100%; border-collapse: collapse; margin-top: 8px; }
-    th, td { text-align: left; padding: 8px 9px; border-bottom: 1px solid var(--border-soft); font-size: 0.86rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border-soft); font-size: clamp(0.84rem, 0.92vw, 1rem); }
     th { background: var(--bg-cream); color: var(--text-muted); }
     .img-dropzone { border: 2px dashed var(--pastel-lavender-dark); border-radius: 12px; padding: 8px; text-align: center; background: #FAF7FF; cursor: pointer; font-size: 0.8rem; }
     .img-preview { max-height: 110px; max-width: 100%; border-radius: 8px; margin-top: 6px; object-fit: contain; }
 
-    /* Live Quiz Fit-to-Screen Split Layout (No Zooming Out or Scrolling) */
+    /* Live Quiz Fit-to-Screen Responsive Split Layout */
     .live-split {
       display: grid;
-      grid-template-columns: 1fr 410px;
-      gap: 12px;
+      grid-template-columns: 1fr clamp(380px, 31vw, 560px);
+      gap: clamp(12px, 1.2vw, 22px);
       flex: 1;
       min-height: 0;
       align-items: stretch;
     }
     .live-question-card {
-      padding: 16px 18px;
+      padding: clamp(16px, 1.8vw, 30px);
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 12px;
+      gap: clamp(12px, 1.4vw, 22px);
       min-height: 0;
       overflow: hidden;
     }
-    .live-q-text { margin: 0; font-size: clamp(1.2rem, 2.2vw, 1.8rem); line-height: 1.25; }
-    .live-q-img { max-height: 36vh; max-width: 100%; object-fit: contain; border-radius: 12px; align-self: center; }
-    .live-layout-grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .live-q-text {
+      margin: 0;
+      font-family: var(--font-title);
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      font-size: clamp(1.6rem, 3vw, 3.2rem);
+      line-height: 1.15;
+      color: var(--text-main);
+    }
+    .live-q-img { max-height: 36vh; max-width: 100%; object-fit: contain; border-radius: 14px; align-self: center; }
+    .live-layout-grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(10px, 1vw, 18px); }
     .live-answer-card {
-      padding: 11px 14px;
-      border-radius: 14px;
+      padding: clamp(12px, 1.2vw, 22px);
+      border-radius: 16px;
       border: 3px solid var(--border-soft);
       background: #FFFDFB;
-      display: flex; align-items: center; gap: 10px;
-      font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+      display: flex; align-items: center; gap: clamp(10px, 1vw, 16px);
+      font-size: clamp(1.05rem, 1.55vw, 1.65rem);
       font-weight: 700;
       transition: transform 0.25s ease;
     }
-    .live-answer-card.correct-reveal { border-color: var(--pastel-mint-dark); background: var(--pastel-mint); transform: scale(1.02); box-shadow: 0 0 18px rgba(56, 193, 114, 0.45); }
-    .ans-letter { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; flex-shrink: 0; }
+    .live-answer-card.correct-reveal { border-color: var(--pastel-mint-dark); background: var(--pastel-mint); transform: scale(1.02); box-shadow: 0 0 22px rgba(56, 193, 114, 0.5); }
+    .ans-letter {
+      width: clamp(36px, 3vw, 54px); height: clamp(36px, 3vw, 54px);
+      border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 700; font-size: clamp(1.05rem, 1.5vw, 1.6rem); flex-shrink: 0;
+    }
     .ans-A { background: #FF758F; } .ans-B { background: #4DA8FF; } .ans-C { background: #38C172; } .ans-D { background: #FF8C42; }
 
-    /* Compact 2-Column Student Grid so the whole class fits without scrolling */
+    /* Scaled 2-Column Student Grid for Laptops AND Big Screens */
     .student-panel {
       background: #FAF7FF;
       border: 2px solid var(--border-soft);
       border-radius: var(--radius-md);
-      padding: 8px;
+      padding: clamp(8px, 0.8vw, 14px);
       display: flex;
       flex-direction: column;
       min-height: 0;
       overflow-y: auto;
     }
-    .student-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 7px; flex-shrink: 0; }
-    .stat-box { background: #fff; border: 2px solid var(--border-soft); border-radius: 9px; padding: 4px; text-align: center; font-size: 0.68rem; }
-    .stat-box strong { display: block; font-size: 1rem; line-height: 1.1; }
-    .student-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; }
+    .student-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; flex-shrink: 0; }
+    .stat-box { background: #fff; border: 2px solid var(--border-soft); border-radius: 10px; padding: clamp(5px, 0.5vw, 10px); text-align: center; font-size: clamp(0.7rem, 0.82vw, 0.95rem); }
+    .stat-box strong { display: block; font-size: clamp(1.05rem, 1.45vw, 1.6rem); line-height: 1.1; }
+    .student-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(5px, 0.55vw, 9px); }
     .student-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 4px;
-      padding: 4px 7px;
-      border-radius: 9px;
+      padding: clamp(5px, 0.5vw, 10px) clamp(7px, 0.7vw, 12px);
+      border-radius: 10px;
       background: #fff;
       border: 2px solid var(--border-soft);
-      font-size: 0.74rem;
+      font-size: clamp(0.76rem, 0.92vw, 1.06rem);
       min-width: 0;
     }
     .student-name-wrap { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; min-width: 0; }
@@ -293,8 +326,8 @@
     </div>
     <div class="header-right">
       <button id="nowPlayingBtn" class="btn btn-now-playing btn-sm" style="display:none;" onclick="openLiveDashboard()">▶ NOW PLAYING</button>
-      <button class="btn btn-sm btn-yellow" onclick="toggleSound()" id="soundToggleBtn" title="Toggle Sound">🔊 ON</button>
-      <input type="range" id="volumeSlider" min="0" max="1" step="0.1" value="0.5" style="width:65px;" onchange="setVolume(this.value)" title="Volume">
+      <button class="btn btn-sm btn-yellow" onclick="toggleSound()" id="soundToggleBtn" title="Toggle Sound & BGM">🔊 ON</button>
+      <input type="range" id="volumeSlider" min="0" max="1" step="0.1" value="0.5" style="width:68px;" onchange="setVolume(this.value)" title="Volume">
       <button class="btn btn-sm btn-blue" onclick="manualSync()" title="Sync with Firebase">↻ Sync</button>
       <button class="btn btn-sm btn-peach" onclick="openBackupModal()">Backup</button>
       <button class="btn btn-sm btn-lavender" onclick="openSetupModal()">⚙ Cloud</button>
@@ -307,13 +340,13 @@
         <button class="nav-btn" id="nav-reports" onclick="switchView('reports')">📊 REPORTS</button>
         <button class="nav-btn" id="nav-classes" onclick="switchView('classes')">🏫 YOUR CLASSES</button>
       </div>
-      <div class="nav-card" style="font-size:0.76rem; color:var(--text-muted);">
+      <div class="nav-card" style="font-size:clamp(0.76rem, 0.8vw, 0.88rem); color:var(--text-muted);">
         <div><strong>Reusable QR Cards</strong></div>
         <p style="margin:2px 0;">2 large QR cards per A4 page (1–50).</p>
         <button class="btn btn-sm btn-mint" onclick="openQrModal()">🖨 Print QR Cards</button>
         <a href="scanner.html" target="_blank" class="btn btn-sm btn-blue" style="text-decoration:none; justify-content:center;">📷 Open Scanner</a>
       </div>
-      <div class="nav-card" style="font-size:0.76rem;" id="authBox">
+      <div class="nav-card" style="font-size:clamp(0.74rem, 0.78vw, 0.86rem);" id="authBox">
         <span id="teacherEmailDisplay" style="word-break:break-all;">Not signed in</span>
         <button class="btn btn-sm btn-pink" id="logoutBtn" style="display:none;" onclick="logoutTeacher()">Sign Out</button>
       </div>
@@ -351,7 +384,7 @@
     const SoundFX = {
       enabled: true, volume: 0.5, ctx: null,
       init() { if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)(); },
-      tone(freq, dur, type = 'sine', slideTo = null, delay = 0) {
+      tone(freq, dur, type = 'sine', slideTo = null, delay = 0, volMult = 0.22) {
         if (!this.enabled) return;
         setTimeout(() => {
           try {
@@ -361,7 +394,7 @@
             const osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
             osc.type = type; osc.frequency.setValueAtTime(freq, now);
             if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + dur);
-            gain.gain.setValueAtTime(this.volume * 0.22, now);
+            gain.gain.setValueAtTime(this.volume * volMult, now);
             gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
             osc.connect(gain); gain.connect(this.ctx.destination);
             osc.start(now); osc.stop(now + dur);
@@ -374,6 +407,7 @@
       save() { this.tone(523, 0.1); this.tone(659, 0.14, 'sine', null, 80); },
       add() { this.tone(440, 0.09); this.tone(587, 0.12, 'sine', null, 70); },
       del() { this.tone(280, 0.15, 'sawtooth', 160); },
+      scanBeep() { this.tone(987.77, 0.08, 'sine', 1318.51, 0, 0.28); },
       start() { this.tone(392, 0.1); this.tone(523, 0.12, 'sine', null, 100); this.tone(659, 0.22, 'sine', null, 200); },
       arcadeWin() {
         this.tone(523.25, 0.09, 'square', null, 0);
@@ -385,6 +419,34 @@
         this.tone(1318.5, 0.28, 'triangle', 1567.98, 560);
       }
     };
+
+    /* System-Generated Upbeat Classroom Quiz BGM (Web Audio API) */
+    const QuizBGM = {
+      timer: null, step: 0, running: false,
+      melody: [523.25, 659.25, 783.99, 659.25, 587.33, 739.99, 880.00, 739.99, 659.25, 783.99, 987.77, 783.99, 523.25, 659.25, 783.99, 1046.50],
+      bass:   [261.63, 261.63, 329.63, 329.63, 293.66, 293.66, 369.99, 369.99, 329.63, 329.63, 392.00, 392.00, 261.63, 329.63, 392.00, 261.63],
+      start() {
+        if (!SoundFX.enabled || this.running) return;
+        this.running = true;
+        this.timer = setInterval(() => {
+          if (!SoundFX.enabled || !this.running) { this.stop(); return; }
+          const i = this.step % this.melody.length;
+          SoundFX.tone(this.melody[i], 0.19, 'triangle', null, 0, 0.075);
+          if (i % 2 === 0) SoundFX.tone(this.bass[i], 0.28, 'sine', null, 0, 0.09);
+          this.step++;
+        }, 260);
+      },
+      stop() {
+        this.running = false;
+        if (this.timer) { clearInterval(this.timer); this.timer = null; }
+      }
+    };
+
+    function syncBGM() {
+      const s = STATE.activeSession;
+      if (STATE.view === 'live' && s && !s.revealed && SoundFX.enabled) QuizBGM.start();
+      else QuizBGM.stop();
+    }
 
     let confettiParticles = [], confettiAnimId = null;
     function firePartyPoppers() {
@@ -415,11 +477,16 @@
       else { ctx.clearRect(0, 0, canvas.width, canvas.height); confettiAnimId = null; }
     }
 
-    function toggleSound() { SoundFX.enabled = !SoundFX.enabled; document.getElementById('soundToggleBtn').textContent = SoundFX.enabled ? '🔊 ON' : '🔇 OFF'; if (SoundFX.enabled) SoundFX.click(); }
+    function toggleSound() {
+      SoundFX.enabled = !SoundFX.enabled;
+      document.getElementById('soundToggleBtn').textContent = SoundFX.enabled ? '🔊 ON' : '🔇 OFF';
+      if (SoundFX.enabled) SoundFX.click();
+      syncBGM();
+    }
     function setVolume(v) { SoundFX.volume = parseFloat(v); SoundFX.click(); }
     const CONFIG_KEY = 'quizora_firebase_config';
     const MAX_IMG_BYTES = 180 * 1024;
-    const STATE = { view: 'library', user: null, db: null, connected: false, lastSync: null, quizzes: {}, classes: {}, reports: {}, queues: {}, activeSession: null, searchQuery: '' };
+    const STATE = { view: 'library', user: null, db: null, connected: false, lastSync: null, quizzes: {}, classes: {}, reports: {}, queues: {}, activeSession: null, searchQuery: '', lastAnswerCount: 0, lastSessionKey: '' };
     function setSyncStatus(mode, text) { document.getElementById('syncDot').className = 'sync-dot ' + mode; document.getElementById('syncText').textContent = text; }
     function getSavedFirebaseConfig() {
       return {
@@ -462,7 +529,7 @@
     }
     async function loginTeacher() { SoundFX.click(); try { await firebase.auth().signInWithEmailAndPassword(document.getElementById('authEmail').value.trim(), document.getElementById('authPassword').value); } catch (e) { document.getElementById('authError').textContent = e.message; } }
     async function registerTeacher() { SoundFX.click(); try { await firebase.auth().createUserWithEmailAndPassword(document.getElementById('authEmail').value.trim(), document.getElementById('authPassword').value); } catch (e) { document.getElementById('authError').textContent = e.message; } }
-    function logoutTeacher() { SoundFX.click(); firebase.auth().signOut(); }
+    function logoutTeacher() { SoundFX.click(); QuizBGM.stop(); firebase.auth().signOut(); }
     function userPath(sub = '') { return `teachers/${STATE.user.uid}${sub ? '/' + sub : ''}`; }
     function attachRealtimeListeners(uid) {
       setSyncStatus('saving', 'Syncing cloud...');
@@ -472,7 +539,20 @@
         STATE.connected = true; STATE.lastSync = new Date();
         setSyncStatus('saved', 'Saved ' + STATE.lastSync.toLocaleTimeString());
         document.getElementById('nowPlayingBtn').style.display = STATE.activeSession ? 'inline-flex' : 'none';
+
+        /* Play crisp beep whenever a new scanned card arrives on the live screen */
+        if (STATE.activeSession) {
+          const sKey = `${STATE.activeSession.id}_${STATE.activeSession.currentIndex}`;
+          const curAns = (STATE.activeSession.answers && STATE.activeSession.answers[STATE.activeSession.currentIndex]) || {};
+          const curCount = Object.keys(curAns).length;
+          if (STATE.lastSessionKey === sKey && curCount > STATE.lastAnswerCount) {
+            SoundFX.scanBeep();
+          }
+          STATE.lastSessionKey = sKey;
+          STATE.lastAnswerCount = curCount;
+        }
         renderView();
+        syncBGM();
       }, () => setSyncStatus('error', 'Sync error'));
     }
     async function saveToCloud(subPath, data) {
@@ -505,7 +585,7 @@
         reader.onerror = reject; reader.readAsDataURL(file);
       });
     }
-    function switchView(view) { SoundFX.click(); STATE.view = view; document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active')); const btn = document.getElementById('nav-' + view); if (btn) btn.classList.add('active'); renderView(); }
+    function switchView(view) { SoundFX.click(); STATE.view = view; document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active')); const btn = document.getElementById('nav-' + view); if (btn) btn.classList.add('active'); renderView(); syncBGM(); }
     function renderView() {
       const main = document.getElementById('mainContent');
       main.className = STATE.view === 'live' ? 'live-mode' : '';
@@ -521,7 +601,7 @@
       let list = Object.entries(STATE.quizzes).map(([key, q]) => ({ ...q, id: key }));
       if (STATE.searchQuery) { const q = STATE.searchQuery.toLowerCase(); list = list.filter(x => (x.title || '').toLowerCase().includes(q) || (x.subject || '').toLowerCase().includes(q)); }
       list.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-      el.innerHTML = `<div class="toolbar"><div><h2 style="margin:0;">📚 YOUR LIBRARY</h2><span style="font-size:0.82rem; color:var(--text-muted);">${list.length} quiz set(s) synced to cloud</span></div><div style="display:flex; gap:8px; flex-wrap:wrap;"><input type="text" placeholder="Search quizzes..." value="${STATE.searchQuery}" oninput="STATE.searchQuery=this.value; renderLibrary(document.getElementById('mainContent'))" style="width:170px;"><button class="btn btn-mint-solid btn-sm" onclick="openQuizEditor()">+ CREATE QUIZ</button><button class="btn btn-blue btn-sm" onclick="triggerImportQuiz()">⬇ IMPORT QUIZ</button><button class="btn btn-peach btn-sm" onclick="exportAllQuizzes()">⬆ EXPORT ALL</button></div></div>${list.length === 0 ? `<div style="text-align:center; padding:50px 20px; color:var(--text-muted);"><div style="font-size:3rem;">🌸</div><h3>No quizzes yet!</h3><p>Create your first kawaii quiz or import a <strong>.quizora.json</strong> file.</p></div>` : `<div class="grid-cards">${list.map(q => `<div class="kawaii-card">${q.coverImage ? `<img class="card-cover" src="${q.coverImage}" />` : ''}<div style="display:flex; justify-content:space-between; align-items:start;"><strong style="font-size:1rem;">${escapeHtml(q.title)}</strong><span class="badge">${(q.questions || []).length} Qs</span></div><div style="font-size:0.78rem; color:var(--text-muted);">${q.subject ? `${escapeHtml(q.subject)} • ` : ''}${q.grade ? escapeHtml(q.grade) : 'General'}</div><div style="font-size:0.72rem; color:var(--text-muted);">Updated: ${new Date(q.updatedAt || Date.now()).toLocaleDateString()}</div><div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:auto;"><button class="btn btn-sm btn-blue" onclick="previewQuiz('${q.id}')">PREVIEW</button><button class="btn btn-sm btn-mint-solid" onclick="startLiveQuizPrompt('${q.id}')">PLAY NOW</button><button class="btn btn-sm btn-lavender" onclick="openQuizEditor('${q.id}')">EDIT SET</button><button class="btn btn-sm btn-yellow" onclick="addToQueuePrompt('${q.id}')">ADD TO QUEUE</button><button class="btn btn-sm btn-peach" onclick="exportQuiz('${q.id}')">EXPORT</button><button class="btn btn-sm btn-pink" onclick="deleteQuiz('${q.id}')">DELETE</button></div></div>`).join('')}</div>`}<input type="file" id="importQuizInput" accept=".json,.quizora.json" style="display:none;" onchange="handleImportQuizFile(event)">`;
+      el.innerHTML = `<div class="toolbar"><div><h2 style="margin:0; font-family:var(--font-title); letter-spacing:1px; font-size:clamp(1.4rem,2vw,2rem);">📚 YOUR LIBRARY</h2><span style="font-size:0.84rem; color:var(--text-muted);">${list.length} quiz set(s) synced to cloud</span></div><div style="display:flex; gap:8px; flex-wrap:wrap;"><input type="text" placeholder="Search quizzes..." value="${STATE.searchQuery}" oninput="STATE.searchQuery=this.value; renderLibrary(document.getElementById('mainContent'))" style="width:170px;"><button class="btn btn-mint-solid btn-sm" onclick="openQuizEditor()">+ CREATE QUIZ</button><button class="btn btn-blue btn-sm" onclick="triggerImportQuiz()">⬇ IMPORT QUIZ</button><button class="btn btn-peach btn-sm" onclick="exportAllQuizzes()">⬆ EXPORT ALL</button></div></div>${list.length === 0 ? `<div style="text-align:center; padding:50px 20px; color:var(--text-muted);"><div style="font-size:3rem;">🌸</div><h3>No quizzes yet!</h3><p>Create your first kawaii quiz or import a <strong>.quizora.json</strong> file.</p></div>` : `<div class="grid-cards">${list.map(q => `<div class="kawaii-card">${q.coverImage ? `<img class="card-cover" src="${q.coverImage}" />` : ''}<div style="display:flex; justify-content:space-between; align-items:start;"><strong style="font-size:1.05rem;">${escapeHtml(q.title)}</strong><span class="badge">${(q.questions || []).length} Qs</span></div><div style="font-size:0.8rem; color:var(--text-muted);">${q.subject ? `${escapeHtml(q.subject)} • ` : ''}${q.grade ? escapeHtml(q.grade) : 'General'}</div><div style="font-size:0.74rem; color:var(--text-muted);">Updated: ${new Date(q.updatedAt || Date.now()).toLocaleDateString()}</div><div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:auto;"><button class="btn btn-sm btn-blue" onclick="previewQuiz('${q.id}')">PREVIEW</button><button class="btn btn-sm btn-mint-solid" onclick="startLiveQuizPrompt('${q.id}')">PLAY NOW</button><button class="btn btn-sm btn-lavender" onclick="openQuizEditor('${q.id}')">EDIT SET</button><button class="btn btn-sm btn-yellow" onclick="addToQueuePrompt('${q.id}')">ADD TO QUEUE</button><button class="btn btn-sm btn-peach" onclick="exportQuiz('${q.id}')">EXPORT</button><button class="btn btn-sm btn-pink" onclick="deleteQuiz('${q.id}')">DELETE</button></div></div>`).join('')}</div>`}<input type="file" id="importQuizInput" accept=".json,.quizora.json" style="display:none;" onchange="handleImportQuizFile(event)">`;
     }
     let editingQuiz = null;
     function openQuizEditor(quizId = null) {
@@ -571,7 +651,7 @@
     }
     function renderClasses(el) {
       const list = Object.entries(STATE.classes).map(([key, c]) => ({ ...c, id: key }));
-      el.innerHTML = `<div class="toolbar"><h2 style="margin:0;">🏫 YOUR CLASSES</h2><button class="btn btn-mint-solid btn-sm" onclick="openClassEditor()">+ CREATE CLASS</button></div><div class="grid-cards">${list.map(c => { const count = Object.keys(c.students || {}).length; const qList = STATE.queues[c.id] || []; return `<div class="kawaii-card"><div style="display:flex; justify-content:space-between;"><strong>${escapeHtml(c.name)}</strong><span class="badge ${count>=50?'badge-pink':'badge-mint'}">${count}/50</span></div><div style="font-size:0.82rem; color:var(--text-muted);">Queue: ${qList.length} quiz(zes)</div><div style="display:flex; gap:6px; flex-wrap:wrap;"><button class="btn btn-sm btn-blue" onclick="openClassDetail('${c.id}')">Manage Students & Queue</button><button class="btn btn-sm btn-pink" onclick="deleteClass('${c.id}')">Delete</button></div></div>`; }).join('')}</div>`;
+      el.innerHTML = `<div class="toolbar"><h2 style="margin:0; font-family:var(--font-title); letter-spacing:1px; font-size:clamp(1.4rem,2vw,2rem);">🏫 YOUR CLASSES</h2><button class="btn btn-mint-solid btn-sm" onclick="openClassEditor()">+ CREATE CLASS</button></div><div class="grid-cards">${list.map(c => { const count = Object.keys(c.students || {}).length; const qList = STATE.queues[c.id] || []; return `<div class="kawaii-card"><div style="display:flex; justify-content:space-between;"><strong>${escapeHtml(c.name)}</strong><span class="badge ${count>=50?'badge-pink':'badge-mint'}">${count}/50</span></div><div style="font-size:0.82rem; color:var(--text-muted);">Queue: ${qList.length} quiz(zes)</div><div style="display:flex; gap:6px; flex-wrap:wrap;"><button class="btn btn-sm btn-blue" onclick="openClassDetail('${c.id}')">Manage Students & Queue</button><button class="btn btn-sm btn-pink" onclick="deleteClass('${c.id}')">Delete</button></div></div>`; }).join('')}</div>`;
     }
     function openClassEditor() { openDynamicModal(`<div class="modal-header"><h2 style="margin:0;">+ Create Class (Max 50 Students)</h2><button class="btn btn-sm btn-pink" onclick="closeModal('dynamicModal')">✕</button></div><label>Class Name</label><input id="newClassName" placeholder="e.g., Grade 5 - Sunshine"><label style="margin-top:10px;">Student Names (one per line, max 50)</label><textarea id="newClassStudents" rows="8" placeholder="Alice\nBob\nCharlie"></textarea><button class="btn btn-mint-solid" style="margin-top:12px; width:100%; justify-content:center;" onclick="saveNewClass()">DONE / CREATE CLASS</button>`); }
     async function saveNewClass() {
@@ -669,13 +749,20 @@
     }
     async function launchLiveSession(quizId, classId) {
       SoundFX.start();
+      STATE.lastAnswerCount = 0;
       await saveToCloud('activeSession', { id: uid('sess'), quizId, classId, currentIndex: 0, status: 'active', locked: false, revealed: false, answers: {}, absent: {}, startedAt: Date.now() });
       closeModal('dynamicModal'); openLiveDashboard();
     }
-    function openLiveDashboard() { if (!STATE.activeSession) return; STATE.view = 'live'; renderView(); }
+    function openLiveDashboard() { if (!STATE.activeSession) return; STATE.view = 'live'; renderView(); syncBGM(); }
     function revealAnswerWithParty() {
       const willReveal = !STATE.activeSession.revealed;
-      if (willReveal) { SoundFX.arcadeWin(); firePartyPoppers(); } else SoundFX.click();
+      if (willReveal) {
+        QuizBGM.stop();
+        SoundFX.arcadeWin();
+        firePartyPoppers();
+      } else {
+        SoundFX.click();
+      }
       updateSession({ revealed: willReveal });
     }
     async function toggleAbsent(seat) {
@@ -701,7 +788,7 @@
       el.innerHTML = `
         <div class="toolbar">
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <strong style="font-size:1.1rem;">▶ ${escapeHtml(quiz.title)} — ${escapeHtml(cls.name)}</strong>
+            <strong style="font-family:var(--font-title); letter-spacing:0.8px; font-size:clamp(1.2rem,1.65vw,1.9rem);">▶ ${escapeHtml(quiz.title)} — ${escapeHtml(cls.name)}</strong>
             <span class="badge">Q ${s.currentIndex + 1}/${quiz.questions.length}</span>
             <span class="badge badge-mint">Scanned: ${scannedCount}/${presentStudents.length}</span>
             <span class="badge badge-peach">Left: ${notScannedCount}</span>
@@ -761,9 +848,16 @@
       `;
     }
     async function updateSession(patch) { await STATE.db.ref(userPath('activeSession')).update(patch); }
-    async function moveLiveQuestion(dir) { const s = STATE.activeSession, next = s.currentIndex + dir; if (next < 0 || next >= STATE.quizzes[s.quizId].questions.length) return; await updateSession({ currentIndex: next, locked: false, revealed: false }); }
+    async function moveLiveQuestion(dir) {
+      const s = STATE.activeSession, next = s.currentIndex + dir;
+      if (next < 0 || next >= STATE.quizzes[s.quizId].questions.length) return;
+      STATE.lastAnswerCount = 0;
+      await updateSession({ currentIndex: next, locked: false, revealed: false });
+      syncBGM();
+    }
     async function finishLiveQuiz() {
       if (!confirm('End this live quiz and save the report to Firebase?')) return;
+      QuizBGM.stop();
       const s = STATE.activeSession, quiz = STATE.quizzes[s.quizId], cls = STATE.classes[s.classId];
       const absentMap = s.absent || {};
       const report = {
@@ -780,7 +874,7 @@
     function renderReports(el) {
       const list = Object.values(STATE.reports).sort((a,b) => b.completedAt - a.completedAt);
       el.innerHTML = `
-        <div class="toolbar"><h2 style="margin:0;">📊 REPORTS</h2><span style="font-size:0.82rem; color:var(--text-muted);">Delete old reports anytime to free Firebase storage.</span></div>
+        <div class="toolbar"><h2 style="margin:0; font-family:var(--font-title); letter-spacing:1px; font-size:clamp(1.4rem,2vw,2rem);">📊 REPORTS</h2><span style="font-size:0.84rem; color:var(--text-muted);">Delete old reports anytime to free Firebase storage.</span></div>
         ${list.length === 0 ? `<p style="color:var(--text-muted);">No finished quiz reports yet.</p>` : list.map(r => `
           <div class="kawaii-card" style="margin-bottom:12px;">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
