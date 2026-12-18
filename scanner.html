@@ -18,7 +18,7 @@
     .badge { padding: 4px 10px; border-radius: 99px; font-size: 0.8rem; font-weight: 700; background: #9B72FF; }
     .controls { padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: #3E3047; display: flex; gap: 10px; justify-content: space-between; align-items: center; flex-wrap: wrap; flex-shrink: 0; position: relative; z-index: 10; }
     button { border: none; padding: 12px 18px; border-radius: 12px; font-weight: 700; font-size: 1rem; cursor: pointer; background: #BFF4D4; color: #2D2333; }
-    #log { max-height: 90px; overflow-y: auto; font-size: 0.8rem; padding: 6px 12px; background: #241C29; flex-shrink: 0; }
+    #log { max-height: 80px; overflow-y: auto; font-size: 0.82rem; padding: 6px 12px; background: #241C29; flex-shrink: 0; }
   </style>
 </head>
 <body>
@@ -36,8 +36,9 @@
     <span id="detectedCount">Cards in frame: 0</span>
   </div>
   <script>
-    let db = null, user = null, activeSession = null, testMode = false;
+    let db = null, user = null, activeSession = null, testMode = false, scanning = false;
     const lastSubmitted = {};
+    const lastSeenAt = {};
 
     function logMsg(msg) {
       document.getElementById('log').textContent = msg;
@@ -73,11 +74,16 @@
 
     async function startCamera() {
       try {
-        const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 720 } } });
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 720 } }
+        });
         const video = document.getElementById('video');
         video.srcObject = stream;
         await video.play();
-        requestAnimationFrame(scanLoop);
+        if (!scanning) {
+          scanning = true;
+          requestAnimationFrame(scanLoop);
+        }
       } catch (e) {
         logMsg('Camera error: ' + e.message + ' (Requires HTTPS on iPad Safari).');
       }
@@ -94,46 +100,73 @@
 
     const workCanvas = document.createElement('canvas');
     const workCtx = workCanvas.getContext('2d', { willReadFrequently: true });
+    let lastFrameTime = 0;
 
-    function scanLoop() {
-      const video = document.getElementById('video'), overlay = document.getElementById('overlay');
-      if (video.readyState === video.HAVE_ENOUGH_DATA) {
-        workCanvas.width = overlay.width = video.videoWidth;
-        workCanvas.height = overlay.height = video.videoHeight;
-        workCtx.drawImage(video, 0, 0);
+    function scanLoop(now) {
+      const video = document.getElementById('video');
+      const overlay = document.getElementById('overlay');
+
+      if (video.readyState === video.HAVE_ENOUGH_DATA && now - lastFrameTime >= 80) {
+        lastFrameTime = now;
+        const maxWorkW = 960;
+        const scale = Math.min(1, maxWorkW / video.videoWidth);
+        const w = Math.round(video.videoWidth * scale);
+        const h = Math.round(video.videoHeight * scale);
+
+        workCanvas.width = overlay.width = w;
+        workCanvas.height = overlay.height = h;
+        workCtx.drawImage(video, 0, 0, w, h);
+
         const oCtx = overlay.getContext('2d');
-        oCtx.clearRect(0, 0, overlay.width, overlay.height);
+        oCtx.clearRect(0, 0, w, h);
+
         const found = [];
-        for (let pass = 0; pass < 8; pass++) {
-          const img = workCtx.getImageData(0, 0, workCanvas.width, workCanvas.height);
-          const code = jsQR(img.data, img.width, img.height, { inversionAttempts: 'dontInvert' });
+        for (let pass = 0; pass < 25; pass++) {
+          const img = workCtx.getImageData(0, 0, w, h);
+          const code = jsQR(img.data, w, h, { inversionAttempts: 'dontInvert' });
           if (!code) break;
+
+          const tl = code.location.topLeftCorner;
+          const tr = code.location.topRightCorner;
+          const br = code.location.bottomRightCorner;
+          const bl = code.location.bottomLeftCorner;
+
           if (code.data && code.data.startsWith('QUIZORA:CARD:')) {
             const seat = parseInt(code.data.replace('QUIZORA:CARD:', ''), 10);
-            const tl = code.location.topLeftCorner, tr = code.location.topRightCorner;
             const ans = angleToAnswer(tr.x - tl.x, tr.y - tl.y);
             found.push({ seat, ans });
-            oCtx.strokeStyle = '#BFF4D4';
+
+            oCtx.strokeStyle = '#38C172';
             oCtx.lineWidth = 4;
             oCtx.beginPath();
             oCtx.moveTo(tl.x, tl.y);
             oCtx.lineTo(tr.x, tr.y);
-            oCtx.lineTo(code.location.bottomRightCorner.x, code.location.bottomRightCorner.y);
-            oCtx.lineTo(code.location.bottomLeftCorner.x, code.location.bottomLeftCorner.y);
+            oCtx.lineTo(br.x, br.y);
+            oCtx.lineTo(bl.x, bl.y);
             oCtx.closePath();
             oCtx.stroke();
+
             oCtx.fillStyle = '#38C172';
-            oCtx.font = 'bold 22px Balsamiq Sans';
-            oCtx.fillText(`#${seat}: ${ans}`, tl.x, Math.max(24, tl.y - 8));
+            oCtx.fillRect(tl.x, Math.max(0, tl.y - 26), 88, 24);
+            oCtx.fillStyle = '#fff';
+            oCtx.font = 'bold 16px Balsamiq Sans';
+            oCtx.fillText(`#${seat}: ${ans}`, tl.x + 6, Math.max(17, tl.y - 8));
+
             submitAnswer(seat, ans);
           }
-          const xs = [code.location.topLeftCorner.x, code.location.topRightCorner.x, code.location.bottomRightCorner.x, code.location.bottomLeftCorner.x];
-          const ys = [code.location.topLeftCorner.y, code.location.topRightCorner.y, code.location.bottomRightCorner.y, code.location.bottomLeftCorner.y];
-          const minX = Math.max(0, Math.min(...xs) - 10), maxX = Math.min(workCanvas.width, Math.max(...xs) + 10);
-          const minY = Math.max(0, Math.min(...ys) - 10), maxY = Math.min(workCanvas.height, Math.max(...ys) + 10);
+
+          // Mask out this detected QR code so the next pass finds other students' cards
+          const xs = [tl.x, tr.x, br.x, bl.x];
+          const ys = [tl.y, tr.y, br.y, bl.y];
+          const pad = 4;
+          const minX = Math.max(0, Math.floor(Math.min(...xs)) - pad);
+          const maxX = Math.min(w, Math.ceil(Math.max(...xs)) + pad);
+          const minY = Math.max(0, Math.floor(Math.min(...ys)) - pad);
+          const maxY = Math.min(h, Math.ceil(Math.max(...ys)) + pad);
           workCtx.fillStyle = '#ffffff';
           workCtx.fillRect(minX, minY, maxX - minX, maxY - minY);
         }
+
         document.getElementById('detectedCount').textContent = `Cards in frame: ${found.length}`;
       }
       requestAnimationFrame(scanLoop);
@@ -142,7 +175,10 @@
     function submitAnswer(seat, ans) {
       if (testMode || !activeSession || activeSession.locked || !user) return;
       const key = `${activeSession.id}_${activeSession.currentIndex}_${seat}`;
+      const now = Date.now();
       if (lastSubmitted[key] === ans) return;
+      if (lastSeenAt[key] && now - lastSeenAt[key] < 350) return;
+      lastSeenAt[key] = now;
       lastSubmitted[key] = ans;
       db.ref(`teachers/${user.uid}/activeSession/answers/${activeSession.currentIndex}/${seat}`).set(ans);
       logMsg(`Saved Card #${seat} → ${ans}`);
