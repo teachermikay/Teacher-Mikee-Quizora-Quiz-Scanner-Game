@@ -1,0 +1,32 @@
+{
+  "format": "QUIZORA_QUIZ_EXPORT",
+  "version": "1.0",
+  "exportedAt": "2026-12-18T00:00:00.000Z",
+  "quizzes": [
+    {
+      "id": "quiz_sample_science_001",
+      "title": "Sample Science Quiz",
+      "description": "Import this file in YOUR LIBRARY using IMPORT QUIZ.",
+      "subject": "Science",
+      "grade": "Grade 5",
+      "createdAt": 1766016000000,
+      "updatedAt": 1766016000000,
+      "questions": [
+        {
+          "id": "q_1",
+          "text": "Which planet is known as the Red Planet?",
+          "image": "",
+          "layout": "top-bottom",
+          "choices": {
+            "A": { "text": "Venus", "image": "" },
+            "B": { "text": "Mars", "image": "" },
+            "C": { "text": "Jupiter", "image": "" },
+            "D": { "text": "Saturn", "image": "" }
+          },
+          "correct": "B",
+          "explanation": "Iron oxide on Mars' surface gives it a reddish appearance."
+        }
+      ]
+    }
+  ]
+}
