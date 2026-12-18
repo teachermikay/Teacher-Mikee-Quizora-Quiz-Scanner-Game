@@ -16,29 +16,22 @@
     .stage { position: relative; flex: 1; min-height: 0; background: #000; display: flex; align-items: center; justify-content: center; overflow: hidden; }
     video, canvas { position: absolute; width: 100%; height: 100%; object-fit: cover; }
 
-    /* Visible Centered Detecting Scan Square */
+    /* Full-Frame Corner Bracket Guide (No Restrictive Center Box) */
     .scan-reticle {
       position: relative;
       z-index: 5;
-      width: min(72vw, 72vh);
-      height: min(72vw, 72vh);
-      max-width: 420px;
-      max-height: 420px;
-      border: 3px dashed rgba(191, 244, 212, 0.9);
-      border-radius: 22px;
-      box-shadow: 0 0 0 2000px rgba(0, 0, 0, 0.25);
+      width: 90%;
+      height: 84%;
+      border: 3px dashed rgba(191, 244, 212, 0.65);
+      border-radius: 18px;
       pointer-events: none;
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      padding-bottom: 12px;
-      transition: border-color 0.2s ease, transform 0.2s ease;
+      padding-bottom: 10px;
+      transition: border-color 0.2s ease;
     }
-    .scan-reticle.detected {
-      border-color: #38C172;
-      border-style: solid;
-      transform: scale(1.02);
-    }
+    .scan-reticle.detected { border-color: #38C172; border-style: solid; }
     .scan-reticle span {
       background: rgba(45, 35, 51, 0.78);
       color: #BFF4D4;
@@ -62,7 +55,7 @@
   <div class="stage">
     <video id="video" playsinline autoplay muted></video>
     <canvas id="overlay"></canvas>
-    <div id="reticle" class="scan-reticle"><span id="reticleText">Align QR cards inside square</span></div>
+    <div id="reticle" class="scan-reticle"><span id="reticleText">Sweep camera across all student QR cards</span></div>
   </div>
   <div id="log">Point the rear iPad camera at multiple QUIZORA cards (1–50).</div>
   <div class="controls">
@@ -70,14 +63,24 @@
     <span id="detectedCount">Cards in frame: 0</span>
   </div>
   <script>
-    let db = null, user = null, activeSession = null, testMode = false, scanning = false;
+    let db = null, user = null, activeSession = null, testMode = false, scanning = false, audioCtx = null;
     const lastSubmitted = {};
     const lastSeenAt = {};
 
-    function logMsg(msg) {
-      document.getElementById('log').textContent = msg;
+    function playBeep() {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+        osc.type = 'square'; osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+        g.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
+        osc.connect(g); g.connect(audioCtx.destination);
+        osc.start(); osc.stop(audioCtx.currentTime + 0.08);
+      } catch (e) {}
     }
 
+    function logMsg(msg) { document.getElementById('log').textContent = msg; }
     function toggleTestMode() {
       testMode = !testMode;
       document.getElementById('testBtn').textContent = 'Test Mode: ' + (testMode ? 'ON' : 'OFF');
@@ -108,16 +111,14 @@
 
     async function startCamera() {
       try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         const stream = await navigator.mediaDevices.getUserMedia({
           video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 720 } }
         });
         const video = document.getElementById('video');
         video.srcObject = stream;
         await video.play();
-        if (!scanning) {
-          scanning = true;
-          requestAnimationFrame(scanLoop);
-        }
+        if (!scanning) { scanning = true; requestAnimationFrame(scanLoop); }
       } catch (e) {
         logMsg('Camera error: ' + e.message + ' (Requires HTTPS on iPad Safari).');
       }
@@ -132,6 +133,16 @@
       return 'B';
     }
 
+    /* Fast High-Contrast Grayscale Preprocessing for Classroom Lighting */
+    function boostContrast(imgData) {
+      const d = imgData.data;
+      for (let i = 0; i < d.length; i += 4) {
+        const gray = d[i] * 0.299 + d[i + 1] * 0.587 + d[i + 2] * 0.114;
+        const c = gray < 128 ? gray * 0.65 : Math.min(255, gray * 1.25);
+        d[i] = d[i + 1] = d[i + 2] = c;
+      }
+    }
+
     const workCanvas = document.createElement('canvas');
     const workCtx = workCanvas.getContext('2d', { willReadFrequently: true });
     let lastFrameTime = 0;
@@ -142,7 +153,7 @@
       const reticle = document.getElementById('reticle');
       const reticleText = document.getElementById('reticleText');
 
-      if (video.readyState === video.HAVE_ENOUGH_DATA && now - lastFrameTime >= 80) {
+      if (video.readyState === video.HAVE_ENOUGH_DATA && now - lastFrameTime >= 75) {
         lastFrameTime = now;
         const maxWorkW = 960;
         const scale = Math.min(1, maxWorkW / video.videoWidth);
@@ -157,8 +168,9 @@
         oCtx.clearRect(0, 0, w, h);
 
         const found = [];
-        for (let pass = 0; pass < 25; pass++) {
+        for (let pass = 0; pass < 30; pass++) {
           const img = workCtx.getImageData(0, 0, w, h);
+          if (pass === 0) boostContrast(img);
           const code = jsQR(img.data, w, h, { inversionAttempts: 'dontInvert' });
           if (!code) break;
 
@@ -172,7 +184,6 @@
             const ans = angleToAnswer(tr.x - tl.x, tr.y - tl.y);
             found.push({ seat, ans });
 
-            // Bright green detecting square around each scanned card
             oCtx.strokeStyle = '#38C172';
             oCtx.lineWidth = 6;
             oCtx.beginPath();
@@ -194,7 +205,7 @@
 
           const xs = [tl.x, tr.x, br.x, bl.x];
           const ys = [tl.y, tr.y, br.y, bl.y];
-          const pad = 4;
+          const pad = 2;
           const minX = Math.max(0, Math.floor(Math.min(...xs)) - pad);
           const maxX = Math.min(w, Math.ceil(Math.max(...xs)) + pad);
           const minY = Math.max(0, Math.floor(Math.min(...ys)) - pad);
@@ -209,7 +220,7 @@
           reticleText.textContent = `Detected ${found.length} card(s)!`;
         } else {
           reticle.classList.remove('detected');
-          reticleText.textContent = 'Align QR cards inside square';
+          reticleText.textContent = 'Sweep camera across all student QR cards';
         }
       }
       requestAnimationFrame(scanLoop);
@@ -220,9 +231,10 @@
       const key = `${activeSession.id}_${activeSession.currentIndex}_${seat}`;
       const now = Date.now();
       if (lastSubmitted[key] === ans) return;
-      if (lastSeenAt[key] && now - lastSeenAt[key] < 350) return;
+      if (lastSeenAt[key] && now - lastSeenAt[key] < 300) return;
       lastSeenAt[key] = now;
       lastSubmitted[key] = ans;
+      playBeep();
       db.ref(`teachers/${user.uid}/activeSession/answers/${activeSession.currentIndex}/${seat}`).set(ans);
       logMsg(`Saved Card #${seat} → ${ans}`);
     }
