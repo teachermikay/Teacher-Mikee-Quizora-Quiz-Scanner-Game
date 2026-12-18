@@ -37,6 +37,7 @@
       --radius-sm: 12px;
     }
     * { box-sizing: border-box; font-family: var(--font-main); }
+    html, body { height: 100%; }
     body {
       margin: 0; padding: 0;
       background: var(--bg-cream);
@@ -46,46 +47,48 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      overflow-x: hidden;
     }
     header {
       background: #FFFFFF;
       border-bottom: 3px solid var(--border-soft);
-      padding: 10px 20px;
+      padding: 6px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 8px;
       position: sticky; top: 0; z-index: 100;
       box-shadow: 0 4px 12px rgba(74, 59, 76, 0.05);
+      flex-shrink: 0;
     }
-    .header-left { display: flex; flex-direction: column; gap: 2px; min-width: 170px; }
+    .header-left { display: flex; flex-direction: column; gap: 2px; min-width: 155px; }
     .maker-badge {
       display: inline-block;
       background: var(--pastel-yellow);
       color: var(--text-main);
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      padding: 3px 10px;
+      padding: 2px 9px;
       border-radius: 99px;
       width: fit-content;
       border: 2px solid #F6D860;
     }
-    .sync-status { font-size: 0.75rem; color: var(--text-muted); display: flex; align-items: center; gap: 6px; }
-    .sync-dot { width: 9px; height: 9px; border-radius: 50%; background: #ccc; display: inline-block; }
+    .sync-status { font-size: 0.72rem; color: var(--text-muted); display: flex; align-items: center; gap: 5px; }
+    .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: #ccc; display: inline-block; }
     .sync-dot.saved { background: var(--pastel-mint-dark); }
     .sync-dot.saving { background: var(--pastel-peach-dark); animation: pulse 1s infinite; }
     .sync-dot.error { background: var(--pastel-pink-dark); }
     .header-center { text-align: center; flex: 1; }
-    .brand-title { margin: 0; font-size: 1.9rem; letter-spacing: 1px; color: var(--pastel-lavender-dark); text-shadow: 2px 2px 0 var(--pastel-pink); }
-    .brand-sub { margin: 0; font-size: 0.78rem; font-weight: 700; color: var(--text-muted); letter-spacing: 0.5px; }
-    .header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .brand-title { margin: 0; font-size: 1.55rem; letter-spacing: 1px; color: var(--pastel-lavender-dark); text-shadow: 2px 2px 0 var(--pastel-pink); line-height: 1.05; }
+    .brand-sub { margin: 0; font-size: 0.68rem; font-weight: 700; color: var(--text-muted); letter-spacing: 0.4px; }
+    .header-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .btn {
       border: none; outline: none; cursor: pointer;
-      padding: 9px 15px; border-radius: var(--radius-sm);
-      font-weight: 700; font-size: 0.9rem;
+      padding: 8px 13px; border-radius: var(--radius-sm);
+      font-weight: 700; font-size: 0.85rem;
       transition: transform 0.12s ease, box-shadow 0.12s ease;
-      display: inline-flex; align-items: center; gap: 6px;
+      display: inline-flex; align-items: center; gap: 5px;
       color: var(--text-main);
       box-shadow: 0 3px 0 rgba(0,0,0,0.08);
     }
@@ -101,53 +104,122 @@
     .btn-mint-solid { background: var(--pastel-mint-dark); color: #fff; }
     .btn-peach { background: var(--pastel-peach); }
     .btn-yellow { background: var(--pastel-yellow); }
-    .btn-sm { padding: 6px 11px; font-size: 0.8rem; border-radius: 10px; }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; border-radius: 10px; }
+    .btn-xs { padding: 2px 6px; font-size: 0.68rem; border-radius: 7px; box-shadow: none; }
     .btn-now-playing { background: linear-gradient(135deg, var(--pastel-pink-dark), var(--pastel-peach-dark)); color: #fff; animation: pulse 2s infinite; }
     @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
-    .app-container { display: flex; flex: 1; max-width: 1480px; width: 100%; margin: 0 auto; padding: 16px; gap: 16px; }
-    aside { width: 230px; flex-shrink: 0; display: flex; flex-direction: column; gap: 10px; }
-    .nav-card { background: var(--bg-card); border-radius: var(--radius-lg); padding: 14px; border: 2px solid var(--border-soft); box-shadow: var(--shadow-kawaii); display: flex; flex-direction: column; gap: 10px; }
-    .nav-btn { width: 100%; justify-content: flex-start; padding: 13px 16px; font-size: 0.98rem; border-radius: var(--radius-md); background: var(--bg-cream); border: 2px solid transparent; }
+    .app-container {
+      display: flex; flex: 1;
+      max-width: 1600px; width: 100%;
+      margin: 0 auto; padding: 10px 14px; gap: 12px;
+      min-height: 0;
+    }
+    aside { width: 195px; flex-shrink: 0; display: flex; flex-direction: column; gap: 8px; }
+    .nav-card { background: var(--bg-card); border-radius: var(--radius-md); padding: 10px; border: 2px solid var(--border-soft); box-shadow: var(--shadow-kawaii); display: flex; flex-direction: column; gap: 7px; }
+    .nav-btn { width: 100%; justify-content: flex-start; padding: 9px 12px; font-size: 0.88rem; border-radius: 12px; background: var(--bg-cream); border: 2px solid transparent; }
     .nav-btn.active { background: var(--pastel-lavender); border-color: var(--pastel-lavender-dark); color: var(--text-main); }
-    main { flex: 1; min-width: 0; background: var(--bg-card); border-radius: var(--radius-lg); padding: 20px; border: 2px solid var(--border-soft); box-shadow: var(--shadow-kawaii); overflow-y: auto; max-height: calc(100vh - 118px); }
-    .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 16px; margin-top: 14px; }
-    .kawaii-card { background: #FFFDFB; border: 2px solid var(--border-soft); border-radius: var(--radius-md); padding: 15px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); transition: transform 0.15s ease; }
+    main {
+      flex: 1; min-width: 0;
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      border: 2px solid var(--border-soft);
+      box-shadow: var(--shadow-kawaii);
+      overflow-y: auto;
+      display: flex; flex-direction: column;
+    }
+    main.live-mode { overflow: hidden; padding: 10px 14px; }
+    .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 14px; margin-top: 10px; }
+    .kawaii-card { background: #FFFDFB; border: 2px solid var(--border-soft); border-radius: var(--radius-md); padding: 14px; display: flex; flex-direction: column; gap: 9px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); transition: transform 0.15s ease; }
     .kawaii-card:hover { transform: translateY(-2px); border-color: var(--pastel-lavender); }
-    .card-cover { width: 100%; height: 110px; object-fit: cover; border-radius: 12px; background: var(--pastel-lavender); }
-    input, select, textarea { font-family: var(--font-main); padding: 9px 12px; border: 2px solid var(--border-soft); border-radius: var(--radius-sm); font-size: 0.92rem; width: 100%; color: var(--text-main); background: #fff; outline: none; }
+    .card-cover { width: 100%; height: 105px; object-fit: cover; border-radius: 12px; background: var(--pastel-lavender); }
+    input, select, textarea { font-family: var(--font-main); padding: 8px 11px; border: 2px solid var(--border-soft); border-radius: var(--radius-sm); font-size: 0.9rem; width: 100%; color: var(--text-main); background: #fff; outline: none; }
     input:focus, select:focus, textarea:focus { border-color: var(--pastel-lavender-dark); }
-    label { font-weight: 700; font-size: 0.85rem; display: block; margin-bottom: 4px; color: var(--text-muted); }
+    label { font-weight: 700; font-size: 0.83rem; display: block; margin-bottom: 3px; color: var(--text-muted); }
     .modal-backdrop { position: fixed; inset: 0; background: rgba(74, 59, 76, 0.45); backdrop-filter: blur(3px); display: none; align-items: center; justify-content: center; z-index: 500; padding: 16px; }
     .modal-backdrop.open { display: flex; }
-    .modal { background: #fff; border-radius: var(--radius-lg); max-width: 960px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 22px; border: 3px solid var(--pastel-lavender); box-shadow: 0 20px 50px rgba(0,0,0,0.2); }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 2px dashed var(--border-soft); padding-bottom: 10px; }
-    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-    .badge { padding: 3px 9px; border-radius: 99px; font-size: 0.76rem; font-weight: 700; background: var(--pastel-blue); }
+    .modal { background: #fff; border-radius: var(--radius-lg); max-width: 960px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 20px; border: 3px solid var(--pastel-lavender); box-shadow: 0 20px 50px rgba(0,0,0,0.2); }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 2px dashed var(--border-soft); padding-bottom: 8px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 8px; flex-shrink: 0; }
+    .badge { padding: 2px 8px; border-radius: 99px; font-size: 0.72rem; font-weight: 700; background: var(--pastel-blue); }
     .badge-mint { background: var(--pastel-mint); }
     .badge-pink { background: var(--pastel-pink); }
     .badge-peach { background: var(--pastel-peach); }
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border-soft); font-size: 0.9rem; }
+    .badge-gray { background: #E9E4EC; color: #6E6473; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { text-align: left; padding: 8px 9px; border-bottom: 1px solid var(--border-soft); font-size: 0.86rem; }
     th { background: var(--bg-cream); color: var(--text-muted); }
     .img-dropzone { border: 2px dashed var(--pastel-lavender-dark); border-radius: 12px; padding: 8px; text-align: center; background: #FAF7FF; cursor: pointer; font-size: 0.8rem; }
     .img-preview { max-height: 110px; max-width: 100%; border-radius: 8px; margin-top: 6px; object-fit: contain; }
 
-    /* Live Quiz Split Layout (Question Left + Students Right) */
-    .live-split { display: grid; grid-template-columns: 1fr 330px; gap: 16px; align-items: start; }
-    .live-layout-grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .live-answer-card { padding: 14px; border-radius: 16px; border: 3px solid var(--border-soft); background: #FFFDFB; display: flex; align-items: center; gap: 12px; font-size: 1.1rem; font-weight: 700; transition: transform 0.25s ease; }
-    .live-answer-card.correct-reveal { border-color: var(--pastel-mint-dark); background: var(--pastel-mint); transform: scale(1.03); box-shadow: 0 0 18px rgba(56, 193, 114, 0.45); }
-    .ans-letter { width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; flex-shrink: 0; }
+    /* Live Quiz Fit-to-Screen Split Layout (No Zooming Out or Scrolling) */
+    .live-split {
+      display: grid;
+      grid-template-columns: 1fr 410px;
+      gap: 12px;
+      flex: 1;
+      min-height: 0;
+      align-items: stretch;
+    }
+    .live-question-card {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .live-q-text { margin: 0; font-size: clamp(1.2rem, 2.2vw, 1.8rem); line-height: 1.25; }
+    .live-q-img { max-height: 36vh; max-width: 100%; object-fit: contain; border-radius: 12px; align-self: center; }
+    .live-layout-grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .live-answer-card {
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 3px solid var(--border-soft);
+      background: #FFFDFB;
+      display: flex; align-items: center; gap: 10px;
+      font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+      font-weight: 700;
+      transition: transform 0.25s ease;
+    }
+    .live-answer-card.correct-reveal { border-color: var(--pastel-mint-dark); background: var(--pastel-mint); transform: scale(1.02); box-shadow: 0 0 18px rgba(56, 193, 114, 0.45); }
+    .ans-letter { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; flex-shrink: 0; }
     .ans-A { background: #FF758F; } .ans-B { background: #4DA8FF; } .ans-C { background: #38C172; } .ans-D { background: #FF8C42; }
 
-    .student-panel { background: #FAF7FF; border: 2px solid var(--border-soft); border-radius: var(--radius-md); padding: 12px; max-height: calc(100vh - 240px); overflow-y: auto; }
-    .student-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
-    .stat-box { background: #fff; border: 2px solid var(--border-soft); border-radius: 10px; padding: 6px; text-align: center; font-size: 0.78rem; }
-    .stat-box strong { display: block; font-size: 1.15rem; }
-    .student-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; margin-bottom: 6px; border-radius: 10px; background: #fff; border: 2px solid var(--border-soft); font-size: 0.85rem; }
+    /* Compact 2-Column Student Grid so the whole class fits without scrolling */
+    .student-panel {
+      background: #FAF7FF;
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow-y: auto;
+    }
+    .student-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 7px; flex-shrink: 0; }
+    .stat-box { background: #fff; border: 2px solid var(--border-soft); border-radius: 9px; padding: 4px; text-align: center; font-size: 0.68rem; }
+    .stat-box strong { display: block; font-size: 1rem; line-height: 1.1; }
+    .student-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; }
+    .student-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 7px;
+      border-radius: 9px;
+      background: #fff;
+      border: 2px solid var(--border-soft);
+      font-size: 0.74rem;
+      min-width: 0;
+    }
+    .student-name-wrap { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; min-width: 0; }
     .student-row.scanned { border-color: var(--pastel-blue-dark); background: #F0F8FF; }
     .student-row.ans-correct { border-color: var(--pastel-mint-dark); background: var(--pastel-mint); }
     .student-row.ans-wrong { border-color: var(--pastel-pink-dark); background: #FFE8ED; }
+    .student-row.absent { opacity: 0.58; background: #F1EEF3; border-style: dashed; border-color: #B8AEBE; }
+    .student-row.absent .student-name-wrap { text-decoration: line-through; }
 
     /* Party Popper Confetti Overlay Canvas */
     #confettiCanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9999; }
@@ -155,24 +227,13 @@
     /* A4 QR Print Sets — Explicit 2 Large QR Cards per Printable Page */
     .qr-print-pages { display: flex; flex-direction: column; gap: 22px; }
     .qr-print-page {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      border: 2px solid var(--pastel-lavender);
-      border-radius: 16px;
-      padding: 14px;
-      background: #FAF7FF;
+      display: flex; flex-direction: column; gap: 16px;
+      border: 2px solid var(--pastel-lavender); border-radius: 16px; padding: 14px; background: #FAF7FF;
     }
     .qr-page-label { font-size: 0.82rem; font-weight: 700; color: var(--pastel-lavender-dark); text-align: center; }
     .qr-card-item {
-      border: 3px dashed #444;
-      border-radius: 16px;
-      padding: 16px;
-      background: #fff;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      border: 3px dashed #444; border-radius: 16px; padding: 16px; background: #fff;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
     }
     .qr-compass { display: grid; grid-template-areas: ". top ." "left qr right" ". bottom ."; align-items: center; justify-items: center; gap: 8px; }
     .qr-side-label { font-size: 2.3rem; font-weight: 700; color: #000; line-height: 1; }
@@ -187,59 +248,35 @@
       }
       header, aside, main, .app-container, .no-print, .modal-header, #setupModal, #confettiCanvas { display: none !important; }
       #dynamicModal, #dynamicModal.open {
-        display: block !important;
-        position: static !important;
-        background: #fff !important;
-        padding: 0 !important; margin: 0 !important;
-        width: auto !important; height: auto !important;
-        overflow: visible !important;
+        display: block !important; position: static !important; background: #fff !important;
+        padding: 0 !important; margin: 0 !important; width: auto !important; height: auto !important; overflow: visible !important;
       }
       #dynamicModalContent {
-        display: block !important;
-        position: static !important;
-        max-width: none !important; max-height: none !important;
-        width: auto !important; height: auto !important;
-        border: none !important; box-shadow: none !important;
-        padding: 0 !important; margin: 0 !important;
-        overflow: visible !important; background: #fff !important;
+        display: block !important; position: static !important; max-width: none !important; max-height: none !important;
+        width: auto !important; height: auto !important; border: none !important; box-shadow: none !important;
+        padding: 0 !important; margin: 0 !important; overflow: visible !important; background: #fff !important;
       }
       .qr-print-pages { display: block !important; gap: 0 !important; }
       .qr-print-page {
-        display: flex !important;
-        flex-direction: column !important;
-        justify-content: space-between !important;
-        height: 278mm !important;
-        border: none !important;
-        border-radius: 0 !important;
-        padding: 0 !important;
-        margin: 0 !important;
-        background: #fff !important;
-        page-break-after: always !important;
-        break-after: page !important;
-        page-break-inside: avoid !important;
-        break-inside: avoid !important;
+        display: flex !important; flex-direction: column !important; justify-content: space-between !important;
+        height: 278mm !important; border: none !important; border-radius: 0 !important; padding: 0 !important; margin: 0 !important;
+        background: #fff !important; page-break-after: always !important; break-after: page !important;
+        page-break-inside: avoid !important; break-inside: avoid !important;
       }
-      .qr-print-page:last-child {
-        page-break-after: auto !important;
-        break-after: auto !important;
-      }
-      .qr-card-item {
-        height: 135mm !important;
-        border: 2px dashed #000 !important;
-        padding: 8px !important;
-      }
+      .qr-print-page:last-child { page-break-after: auto !important; break-after: auto !important; }
+      .qr-card-item { height: 135mm !important; border: 2px dashed #000 !important; padding: 8px !important; }
       .qr-code-holder canvas, .qr-code-holder img { width: 310px !important; height: 310px !important; }
     }
-    @media (max-width: 1000px) {
+    @media (max-width: 1100px) {
       .live-split { grid-template-columns: 1fr; }
-      .student-panel { max-height: 360px; }
+      main.live-mode { overflow-y: auto; }
+      .student-grid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
     }
     @media (max-width: 900px) {
       .app-container { flex-direction: column; }
       aside { width: 100%; }
       .nav-card { flex-direction: row; flex-wrap: wrap; }
       .nav-btn { width: auto; flex: 1; }
-      main { max-height: none; }
     }
   </style>
 </head>
@@ -255,9 +292,9 @@
       <p class="brand-sub">SCAN. ANSWER. SHINE! THE SMART CLASSROOM QUIZ SYSTEM</p>
     </div>
     <div class="header-right">
-      <button id="nowPlayingBtn" class="btn btn-now-playing" style="display:none;" onclick="openLiveDashboard()">▶ NOW PLAYING</button>
+      <button id="nowPlayingBtn" class="btn btn-now-playing btn-sm" style="display:none;" onclick="openLiveDashboard()">▶ NOW PLAYING</button>
       <button class="btn btn-sm btn-yellow" onclick="toggleSound()" id="soundToggleBtn" title="Toggle Sound">🔊 ON</button>
-      <input type="range" id="volumeSlider" min="0" max="1" step="0.1" value="0.5" style="width:70px;" onchange="setVolume(this.value)" title="Volume">
+      <input type="range" id="volumeSlider" min="0" max="1" step="0.1" value="0.5" style="width:65px;" onchange="setVolume(this.value)" title="Volume">
       <button class="btn btn-sm btn-blue" onclick="manualSync()" title="Sync with Firebase">↻ Sync</button>
       <button class="btn btn-sm btn-peach" onclick="openBackupModal()">Backup</button>
       <button class="btn btn-sm btn-lavender" onclick="openSetupModal()">⚙ Cloud</button>
@@ -270,14 +307,14 @@
         <button class="nav-btn" id="nav-reports" onclick="switchView('reports')">📊 REPORTS</button>
         <button class="nav-btn" id="nav-classes" onclick="switchView('classes')">🏫 YOUR CLASSES</button>
       </div>
-      <div class="nav-card" style="font-size:0.82rem; color:var(--text-muted);">
+      <div class="nav-card" style="font-size:0.76rem; color:var(--text-muted);">
         <div><strong>Reusable QR Cards</strong></div>
-        <p style="margin:4px 0;">2 extra-large QR cards per A4 page (Cards 1–50), auto-split into printable sets.</p>
+        <p style="margin:2px 0;">2 large QR cards per A4 page (1–50).</p>
         <button class="btn btn-sm btn-mint" onclick="openQrModal()">🖨 Print QR Cards</button>
         <a href="scanner.html" target="_blank" class="btn btn-sm btn-blue" style="text-decoration:none; justify-content:center;">📷 Open Scanner</a>
       </div>
-      <div class="nav-card" style="font-size:0.8rem;" id="authBox">
-        <span id="teacherEmailDisplay">Not signed in</span>
+      <div class="nav-card" style="font-size:0.76rem;" id="authBox">
+        <span id="teacherEmailDisplay" style="word-break:break-all;">Not signed in</span>
         <button class="btn btn-sm btn-pink" id="logoutBtn" style="display:none;" onclick="logoutTeacher()">Sign Out</button>
       </div>
     </aside>
@@ -338,39 +375,29 @@
       add() { this.tone(440, 0.09); this.tone(587, 0.12, 'sine', null, 70); },
       del() { this.tone(280, 0.15, 'sawtooth', 160); },
       start() { this.tone(392, 0.1); this.tone(523, 0.12, 'sine', null, 100); this.tone(659, 0.22, 'sine', null, 200); },
-      /* Retro Arcade Winning Fanfare + Sparkle! */
       arcadeWin() {
-        this.tone(523.25, 0.09, 'square', null, 0);    // C5
-        this.tone(659.25, 0.09, 'square', null, 85);   // E5
-        this.tone(783.99, 0.09, 'square', null, 170);  // G5
-        this.tone(1046.5, 0.18, 'square', null, 255);  // C6
-        this.tone(783.99, 0.09, 'square', null, 415);  // G5
-        this.tone(1046.5, 0.38, 'square', 1174.66, 500); // C6 -> D6 shine!
-        this.tone(1318.5, 0.28, 'triangle', 1567.98, 560); // Sparkle overtone
+        this.tone(523.25, 0.09, 'square', null, 0);
+        this.tone(659.25, 0.09, 'square', null, 85);
+        this.tone(783.99, 0.09, 'square', null, 170);
+        this.tone(1046.5, 0.18, 'square', null, 255);
+        this.tone(783.99, 0.09, 'square', null, 415);
+        this.tone(1046.5, 0.38, 'square', 1174.66, 500);
+        this.tone(1318.5, 0.28, 'triangle', 1567.98, 560);
       }
     };
 
-    /* Full-Screen Party Popper Confetti Cannon */
-    let confettiParticles = [];
-    let confettiAnimId = null;
+    let confettiParticles = [], confettiAnimId = null;
     function firePartyPoppers() {
-      const canvas = document.getElementById('confettiCanvas');
-      const ctx = canvas.getContext('2d');
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+      const canvas = document.getElementById('confettiCanvas'), ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth; canvas.height = window.innerHeight;
       const colors = ['#FF758F', '#9B72FF', '#4DA8FF', '#38C172', '#FF8C42', '#FFD93D', '#FF9CEE'];
       for (let i = 0; i < 110; i++) {
         const fromLeft = i % 2 === 0;
         confettiParticles.push({
-          x: fromLeft ? 20 : canvas.width - 20,
-          y: canvas.height - 20,
-          vx: (fromLeft ? 1 : -1) * (4 + Math.random() * 11),
-          vy: -(9 + Math.random() * 11),
-          size: 7 + Math.random() * 7,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          rot: Math.random() * 360,
-          vrot: (Math.random() - 0.5) * 14,
-          life: 140 + Math.random() * 45
+          x: fromLeft ? 20 : canvas.width - 20, y: canvas.height - 20,
+          vx: (fromLeft ? 1 : -1) * (4 + Math.random() * 11), vy: -(9 + Math.random() * 11),
+          size: 7 + Math.random() * 7, color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * 360, vrot: (Math.random() - 0.5) * 14, life: 140 + Math.random() * 45
         });
       }
       if (!confettiAnimId) animateConfetti(ctx, canvas);
@@ -380,13 +407,9 @@
       confettiParticles = confettiParticles.filter(p => p.life > 0);
       for (const p of confettiParticles) {
         p.x += p.vx; p.y += p.vy; p.vy += 0.28; p.rot += p.vrot; p.life--;
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate((p.rot * Math.PI) / 180);
-        ctx.fillStyle = p.color;
-        ctx.globalAlpha = Math.min(1, p.life / 40);
-        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
-        ctx.restore();
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color; ctx.globalAlpha = Math.min(1, p.life / 40);
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6); ctx.restore();
       }
       if (confettiParticles.length > 0) confettiAnimId = requestAnimationFrame(() => animateConfetti(ctx, canvas));
       else { ctx.clearRect(0, 0, canvas.width, canvas.height); confettiAnimId = null; }
@@ -414,8 +437,7 @@
       try {
         const cfg = JSON.parse(document.getElementById('firebaseConfigInput').value.trim());
         if (!cfg.apiKey || !cfg.databaseURL || !cfg.projectId) throw new Error('Config must include apiKey, databaseURL, and projectId.');
-        localStorage.setItem(CONFIG_KEY, JSON.stringify(cfg));
-        initFirebase(cfg);
+        localStorage.setItem(CONFIG_KEY, JSON.stringify(cfg)); initFirebase(cfg);
       } catch (e) { document.getElementById('authError').textContent = 'Invalid JSON: ' + e.message; }
     }
     function initFirebase(cfg) {
@@ -484,7 +506,14 @@
       });
     }
     function switchView(view) { SoundFX.click(); STATE.view = view; document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active')); const btn = document.getElementById('nav-' + view); if (btn) btn.classList.add('active'); renderView(); }
-    function renderView() { const main = document.getElementById('mainContent'); if (STATE.view === 'library') renderLibrary(main); else if (STATE.view === 'classes') renderClasses(main); else if (STATE.view === 'reports') renderReports(main); else if (STATE.view === 'live') renderLiveDashboard(main); }
+    function renderView() {
+      const main = document.getElementById('mainContent');
+      main.className = STATE.view === 'live' ? 'live-mode' : '';
+      if (STATE.view === 'library') renderLibrary(main);
+      else if (STATE.view === 'classes') renderClasses(main);
+      else if (STATE.view === 'reports') renderReports(main);
+      else if (STATE.view === 'live') renderLiveDashboard(main);
+    }
     function openSetupModal() { SoundFX.open(); document.getElementById('setupModal').classList.add('open'); }
     function closeModal(id) { SoundFX.close(); document.getElementById(id).classList.remove('open'); }
     function openDynamicModal(html) { SoundFX.open(); document.getElementById('dynamicModalContent').innerHTML = html; document.getElementById('dynamicModal').classList.add('open'); }
@@ -492,7 +521,7 @@
       let list = Object.entries(STATE.quizzes).map(([key, q]) => ({ ...q, id: key }));
       if (STATE.searchQuery) { const q = STATE.searchQuery.toLowerCase(); list = list.filter(x => (x.title || '').toLowerCase().includes(q) || (x.subject || '').toLowerCase().includes(q)); }
       list.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-      el.innerHTML = `<div class="toolbar"><div><h2 style="margin:0;">📚 YOUR LIBRARY</h2><span style="font-size:0.85rem; color:var(--text-muted);">${list.length} quiz set(s) synced to cloud</span></div><div style="display:flex; gap:8px; flex-wrap:wrap;"><input type="text" placeholder="Search quizzes..." value="${STATE.searchQuery}" oninput="STATE.searchQuery=this.value; renderLibrary(document.getElementById('mainContent'))" style="width:180px;"><button class="btn btn-mint-solid" onclick="openQuizEditor()">+ CREATE QUIZ</button><button class="btn btn-blue" onclick="triggerImportQuiz()">⬇ IMPORT QUIZ</button><button class="btn btn-peach" onclick="exportAllQuizzes()">⬆ EXPORT ALL</button></div></div>${list.length === 0 ? `<div style="text-align:center; padding:50px 20px; color:var(--text-muted);"><div style="font-size:3rem;">🌸</div><h3>No quizzes yet!</h3><p>Create your first kawaii quiz or import a <strong>.quizora.json</strong> file.</p></div>` : `<div class="grid-cards">${list.map(q => `<div class="kawaii-card">${q.coverImage ? `<img class="card-cover" src="${q.coverImage}" />` : ''}<div style="display:flex; justify-content:space-between; align-items:start;"><strong style="font-size:1.05rem;">${escapeHtml(q.title)}</strong><span class="badge">${(q.questions || []).length} Qs</span></div><div style="font-size:0.8rem; color:var(--text-muted);">${q.subject ? `${escapeHtml(q.subject)} • ` : ''}${q.grade ? escapeHtml(q.grade) : 'General'}</div><div style="font-size:0.75rem; color:var(--text-muted);">Updated: ${new Date(q.updatedAt || Date.now()).toLocaleDateString()}</div><div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:auto;"><button class="btn btn-sm btn-blue" onclick="previewQuiz('${q.id}')">PREVIEW</button><button class="btn btn-sm btn-mint-solid" onclick="startLiveQuizPrompt('${q.id}')">PLAY NOW</button><button class="btn btn-sm btn-lavender" onclick="openQuizEditor('${q.id}')">EDIT SET</button><button class="btn btn-sm btn-yellow" onclick="addToQueuePrompt('${q.id}')">ADD TO QUEUE</button><button class="btn btn-sm btn-peach" onclick="exportQuiz('${q.id}')">EXPORT</button><button class="btn btn-sm btn-pink" onclick="deleteQuiz('${q.id}')">DELETE</button></div></div>`).join('')}</div>`}<input type="file" id="importQuizInput" accept=".json,.quizora.json" style="display:none;" onchange="handleImportQuizFile(event)">`;
+      el.innerHTML = `<div class="toolbar"><div><h2 style="margin:0;">📚 YOUR LIBRARY</h2><span style="font-size:0.82rem; color:var(--text-muted);">${list.length} quiz set(s) synced to cloud</span></div><div style="display:flex; gap:8px; flex-wrap:wrap;"><input type="text" placeholder="Search quizzes..." value="${STATE.searchQuery}" oninput="STATE.searchQuery=this.value; renderLibrary(document.getElementById('mainContent'))" style="width:170px;"><button class="btn btn-mint-solid btn-sm" onclick="openQuizEditor()">+ CREATE QUIZ</button><button class="btn btn-blue btn-sm" onclick="triggerImportQuiz()">⬇ IMPORT QUIZ</button><button class="btn btn-peach btn-sm" onclick="exportAllQuizzes()">⬆ EXPORT ALL</button></div></div>${list.length === 0 ? `<div style="text-align:center; padding:50px 20px; color:var(--text-muted);"><div style="font-size:3rem;">🌸</div><h3>No quizzes yet!</h3><p>Create your first kawaii quiz or import a <strong>.quizora.json</strong> file.</p></div>` : `<div class="grid-cards">${list.map(q => `<div class="kawaii-card">${q.coverImage ? `<img class="card-cover" src="${q.coverImage}" />` : ''}<div style="display:flex; justify-content:space-between; align-items:start;"><strong style="font-size:1rem;">${escapeHtml(q.title)}</strong><span class="badge">${(q.questions || []).length} Qs</span></div><div style="font-size:0.78rem; color:var(--text-muted);">${q.subject ? `${escapeHtml(q.subject)} • ` : ''}${q.grade ? escapeHtml(q.grade) : 'General'}</div><div style="font-size:0.72rem; color:var(--text-muted);">Updated: ${new Date(q.updatedAt || Date.now()).toLocaleDateString()}</div><div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:auto;"><button class="btn btn-sm btn-blue" onclick="previewQuiz('${q.id}')">PREVIEW</button><button class="btn btn-sm btn-mint-solid" onclick="startLiveQuizPrompt('${q.id}')">PLAY NOW</button><button class="btn btn-sm btn-lavender" onclick="openQuizEditor('${q.id}')">EDIT SET</button><button class="btn btn-sm btn-yellow" onclick="addToQueuePrompt('${q.id}')">ADD TO QUEUE</button><button class="btn btn-sm btn-peach" onclick="exportQuiz('${q.id}')">EXPORT</button><button class="btn btn-sm btn-pink" onclick="deleteQuiz('${q.id}')">DELETE</button></div></div>`).join('')}</div>`}<input type="file" id="importQuizInput" accept=".json,.quizora.json" style="display:none;" onchange="handleImportQuizFile(event)">`;
     }
     let editingQuiz = null;
     function openQuizEditor(quizId = null) {
@@ -542,7 +571,7 @@
     }
     function renderClasses(el) {
       const list = Object.entries(STATE.classes).map(([key, c]) => ({ ...c, id: key }));
-      el.innerHTML = `<div class="toolbar"><h2 style="margin:0;">🏫 YOUR CLASSES</h2><button class="btn btn-mint-solid" onclick="openClassEditor()">+ CREATE CLASS</button></div><div class="grid-cards">${list.map(c => { const count = Object.keys(c.students || {}).length; const qList = STATE.queues[c.id] || []; return `<div class="kawaii-card"><div style="display:flex; justify-content:space-between;"><strong>${escapeHtml(c.name)}</strong><span class="badge ${count>=50?'badge-pink':'badge-mint'}">${count}/50</span></div><div style="font-size:0.82rem; color:var(--text-muted);">Queue: ${qList.length} quiz(zes)</div><div style="display:flex; gap:6px; flex-wrap:wrap;"><button class="btn btn-sm btn-blue" onclick="openClassDetail('${c.id}')">Manage Students & Queue</button><button class="btn btn-sm btn-pink" onclick="deleteClass('${c.id}')">Delete</button></div></div>`; }).join('')}</div>`;
+      el.innerHTML = `<div class="toolbar"><h2 style="margin:0;">🏫 YOUR CLASSES</h2><button class="btn btn-mint-solid btn-sm" onclick="openClassEditor()">+ CREATE CLASS</button></div><div class="grid-cards">${list.map(c => { const count = Object.keys(c.students || {}).length; const qList = STATE.queues[c.id] || []; return `<div class="kawaii-card"><div style="display:flex; justify-content:space-between;"><strong>${escapeHtml(c.name)}</strong><span class="badge ${count>=50?'badge-pink':'badge-mint'}">${count}/50</span></div><div style="font-size:0.82rem; color:var(--text-muted);">Queue: ${qList.length} quiz(zes)</div><div style="display:flex; gap:6px; flex-wrap:wrap;"><button class="btn btn-sm btn-blue" onclick="openClassDetail('${c.id}')">Manage Students & Queue</button><button class="btn btn-sm btn-pink" onclick="deleteClass('${c.id}')">Delete</button></div></div>`; }).join('')}</div>`;
     }
     function openClassEditor() { openDynamicModal(`<div class="modal-header"><h2 style="margin:0;">+ Create Class (Max 50 Students)</h2><button class="btn btn-sm btn-pink" onclick="closeModal('dynamicModal')">✕</button></div><label>Class Name</label><input id="newClassName" placeholder="e.g., Grade 5 - Sunshine"><label style="margin-top:10px;">Student Names (one per line, max 50)</label><textarea id="newClassStudents" rows="8" placeholder="Alice\nBob\nCharlie"></textarea><button class="btn btn-mint-solid" style="margin-top:12px; width:100%; justify-content:center;" onclick="saveNewClass()">DONE / CREATE CLASS</button>`); }
     async function saveNewClass() {
@@ -559,72 +588,38 @@
       const students = Object.values(c.students || {}).sort((a,b) => a.seat - b.seat);
       const qList = STATE.queues[clsId] || [];
       openDynamicModal(`
-        <div class="modal-header">
-          <h2 style="margin:0;">🏫 ${escapeHtml(c.name)} (${students.length}/50)</h2>
-          <button class="btn btn-sm btn-pink" onclick="closeModal('dynamicModal')">✕</button>
-        </div>
-        ${qList.length > 0 ? `
-          <div style="margin-bottom:14px;">
-            <h3 style="margin:0 0 8px;">Queued Quizzes (${qList.length})</h3>
-            ${qList.map((item, qi) => {
-              const qObj = STATE.quizzes[item.quizId];
-              return `<div class="student-row" style="background:#FFFDFB;">
-                <span><strong>${escapeHtml(qObj ? qObj.title : 'Deleted Quiz')}</strong></span>
-                <span style="display:flex; gap:6px;">
-                  ${qObj ? `<button class="btn btn-sm btn-mint-solid" onclick="launchLiveSession('${item.quizId}','${clsId}')">▶ Play</button>` : ''}
-                  <button class="btn btn-sm btn-pink" onclick="removeFromQueue('${clsId}', ${qi})">Remove</button>
-                </span>
-              </div>`;
-            }).join('')}
-          </div>
-        ` : `<p style="font-size:0.85rem; color:var(--text-muted); margin-top:0;">No quizzes queued yet. Tap <strong>ADD TO QUEUE</strong> on any quiz in your library.</p>`}
+        <div class="modal-header"><h2 style="margin:0;">🏫 ${escapeHtml(c.name)} (${students.length}/50)</h2><button class="btn btn-sm btn-pink" onclick="closeModal('dynamicModal')">✕</button></div>
+        ${qList.length > 0 ? `<div style="margin-bottom:14px;"><h3 style="margin:0 0 8px;">Queued Quizzes (${qList.length})</h3>${qList.map((item, qi) => { const qObj = STATE.quizzes[item.quizId]; return `<div class="student-row" style="background:#FFFDFB; padding:7px 10px; margin-bottom:6px; font-size:0.86rem;"><span><strong>${escapeHtml(qObj ? qObj.title : 'Deleted Quiz')}</strong></span><span style="display:flex; gap:6px;">${qObj ? `<button class="btn btn-sm btn-mint-solid" onclick="launchLiveSession('${item.quizId}','${clsId}')">▶ Play</button>` : ''}<button class="btn btn-sm btn-pink" onclick="removeFromQueue('${clsId}', ${qi})">Remove</button></span></div>`; }).join('')}</div>` : `<p style="font-size:0.85rem; color:var(--text-muted); margin-top:0;">No quizzes queued yet.</p>`}
         <h3 style="margin:8px 0 4px;">Students</h3>
         <table><thead><tr><th>Seat / QR Card #</th><th>Student Name</th><th>Action</th></tr></thead><tbody>${students.map(s => `<tr><td><span class="badge">Card ${s.seat}</span></td><td>${escapeHtml(s.name)}</td><td><button class="btn btn-sm btn-pink" onclick="removeStudent('${clsId}', ${s.seat})">Remove</button></td></tr>`).join('')}</tbody></table>
       `);
     }
-    async function removeFromQueue(clsId, idx) {
-      const updated = [...(STATE.queues[clsId] || [])];
-      updated.splice(idx, 1);
-      await saveToCloud(`queues/${clsId}`, updated);
-      openClassDetail(clsId);
-    }
+    async function removeFromQueue(clsId, idx) { const updated = [...(STATE.queues[clsId] || [])]; updated.splice(idx, 1); await saveToCloud(`queues/${clsId}`, updated); openClassDetail(clsId); }
     async function removeStudent(clsId, seat) { SoundFX.del(); await STATE.db.ref(userPath(`classes/${clsId}/students/${seat}`)).remove(); openClassDetail(clsId); }
     async function deleteClass(clsId) { if (!confirm('Delete this class?')) return; SoundFX.del(); await STATE.db.ref(userPath(`classes/${clsId}`)).remove(); }
-
-    /* One-Tap Visual Class Picker for "Add to Queue" */
     function addToQueuePrompt(quizId) {
       const classes = Object.entries(STATE.classes).map(([key, c]) => ({ ...c, id: key }));
       if (!classes.length) return alert('Create a class first in YOUR CLASSES!');
       const quiz = STATE.quizzes[quizId];
       openDynamicModal(`
-        <div class="modal-header">
-          <h2 style="margin:0;">📥 Queue "${escapeHtml(quiz ? quiz.title : 'Quiz')}"</h2>
-          <button class="btn btn-sm btn-pink" onclick="closeModal('dynamicModal')">✕</button>
-        </div>
+        <div class="modal-header"><h2 style="margin:0;">📥 Queue "${escapeHtml(quiz ? quiz.title : 'Quiz')}"</h2><button class="btn btn-sm btn-pink" onclick="closeModal('dynamicModal')">✕</button></div>
         <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0;">Tap any class below to add this quiz to its queue automatically:</p>
         <div style="display:flex; flex-direction:column; gap:8px;">
           ${classes.map(c => {
             const existing = (STATE.queues[c.id] || []).some(item => item.quizId === quizId);
             const count = Object.keys(c.students || {}).length;
-            return `<button class="btn ${existing ? 'btn-mint' : 'btn-blue'}" style="width:100%; justify-content:space-between; padding:12px 16px;" onclick="queueQuizForClass('${quizId}','${c.id}')">
-              <span><strong>${escapeHtml(c.name)}</strong> (${count} students)</span>
-              <span>${existing ? '✅ Queued' : '+ Add'}</span>
-            </button>`;
+            return `<button class="btn ${existing ? 'btn-mint' : 'btn-blue'}" style="width:100%; justify-content:space-between; padding:12px 16px;" onclick="queueQuizForClass('${quizId}','${c.id}')"><span><strong>${escapeHtml(c.name)}</strong> (${count} students)</span><span>${existing ? '✅ Queued' : '+ Add'}</span></button>`;
           }).join('')}
         </div>
       `);
     }
     async function queueQuizForClass(quizId, classId) {
       const current = STATE.queues[classId] || [];
-      if (current.some(item => item.quizId === quizId)) {
-        closeModal('dynamicModal');
-        return;
-      }
+      if (current.some(item => item.quizId === quizId)) { closeModal('dynamicModal'); return; }
       await saveToCloud(`queues/${classId}`, [...current, { quizId, addedAt: Date.now(), status: 'new' }]);
       addToQueuePrompt(quizId);
     }
 
-    /* Automatic 2-per-A4 Printing Sets with Extra-Large 310px QR Codes */
     function openQrModal() {
       openDynamicModal(`
         <div class="modal-header no-print">
@@ -642,29 +637,22 @@
             <button class="btn btn-sm btn-pink" onclick="closeModal('dynamicModal')">✕</button>
           </div>
         </div>
-        <p class="no-print" style="font-size:0.85rem; color:var(--text-muted); margin-top:0;">
-          Every A4 page automatically contains <strong>2 extra-large (310px) QR cards</strong> so your iPad scans smoothly. Rotate each card so your chosen letter (A, B, C, or D) is at the <strong>TOP</strong>!
-        </p>
+        <p class="no-print" style="font-size:0.85rem; color:var(--text-muted); margin-top:0;">Every A4 page automatically contains <strong>2 extra-large (310px) QR cards</strong> so your iPad scans smoothly.</p>
         <div class="qr-print-pages" id="qrPrintPages"></div>
       `);
-      renderQrSet('1-10');
-      document.getElementById('qrSetSelect').value = '1-10';
+      renderQrSet('1-10'); document.getElementById('qrSetSelect').value = '1-10';
     }
     function renderQrSet(rangeStr) {
-      const container = document.getElementById('qrPrintPages');
-      container.innerHTML = '';
+      const container = document.getElementById('qrPrintPages'); container.innerHTML = '';
       let start = 1, end = 50;
       if (rangeStr !== 'all') { const parts = rangeStr.split('-').map(Number); start = parts[0]; end = parts[1]; }
       for (let i = start; i <= end; i += 2) {
-        const pageDiv = document.createElement('div');
-        pageDiv.className = 'qr-print-page';
-        const pageLabel = document.createElement('div');
-        pageLabel.className = 'qr-page-label no-print';
+        const pageDiv = document.createElement('div'); pageDiv.className = 'qr-print-page';
+        const pageLabel = document.createElement('div'); pageLabel.className = 'qr-page-label no-print';
         pageLabel.textContent = `A4 Page — Cards #${i}${i + 1 <= end ? ' & #' + (i + 1) : ''}`;
         pageDiv.appendChild(pageLabel);
         for (let j = i; j < i + 2 && j <= end; j++) {
-          const card = document.createElement('div');
-          card.className = 'qr-card-item';
+          const card = document.createElement('div'); card.className = 'qr-card-item';
           card.innerHTML = `<div style="font-size:1.45rem; font-weight:700; margin-bottom:6px;">QUIZORA CARD #${j}</div><div class="qr-compass"><div class="qr-side-label" style="grid-area:top;">A</div><div class="qr-side-label" style="grid-area:left;">D</div><div class="qr-code-holder" id="qr_box_${j}" style="grid-area:qr;"></div><div class="qr-side-label" style="grid-area:right;">B</div><div class="qr-side-label" style="grid-area:bottom;">C</div></div>`;
           pageDiv.appendChild(card);
         }
@@ -679,49 +667,59 @@
       const classes = Object.entries(STATE.classes).map(([key, c]) => ({ ...c, id: key })); if (!classes.length) return alert('Create a class first in YOUR CLASSES!');
       openDynamicModal(`<div class="modal-header"><h2 style="margin:0;">▶ Select Class to Play</h2><button class="btn btn-sm btn-pink" onclick="closeModal('dynamicModal')">✕</button></div>${classes.map(c => `<button class="btn btn-mint" style="width:100%; justify-content:center; margin-bottom:8px;" onclick="launchLiveSession('${quizId}','${c.id}')">${escapeHtml(c.name)} (${Object.keys(c.students||{}).length} students)</button>`).join('')}`);
     }
-    async function launchLiveSession(quizId, classId) { SoundFX.start(); await saveToCloud('activeSession', { id: uid('sess'), quizId, classId, currentIndex: 0, status: 'active', locked: false, revealed: false, answers: {}, startedAt: Date.now() }); closeModal('dynamicModal'); openLiveDashboard(); }
+    async function launchLiveSession(quizId, classId) {
+      SoundFX.start();
+      await saveToCloud('activeSession', { id: uid('sess'), quizId, classId, currentIndex: 0, status: 'active', locked: false, revealed: false, answers: {}, absent: {}, startedAt: Date.now() });
+      closeModal('dynamicModal'); openLiveDashboard();
+    }
     function openLiveDashboard() { if (!STATE.activeSession) return; STATE.view = 'live'; renderView(); }
     function revealAnswerWithParty() {
       const willReveal = !STATE.activeSession.revealed;
-      if (willReveal) {
-        SoundFX.arcadeWin();
-        firePartyPoppers();
-      } else {
-        SoundFX.click();
-      }
+      if (willReveal) { SoundFX.arcadeWin(); firePartyPoppers(); } else SoundFX.click();
       updateSession({ revealed: willReveal });
+    }
+    async function toggleAbsent(seat) {
+      SoundFX.click();
+      const absentMap = STATE.activeSession.absent || {};
+      const nextVal = !absentMap[seat];
+      if (nextVal) await STATE.db.ref(userPath(`activeSession/absent/${seat}`)).set(true);
+      else await STATE.db.ref(userPath(`activeSession/absent/${seat}`)).remove();
     }
     function renderLiveDashboard(el) {
       const s = STATE.activeSession; if (!s) return switchView('library');
       const quiz = STATE.quizzes[s.quizId], cls = STATE.classes[s.classId];
       if (!quiz || !cls) return el.innerHTML = `<p>Session quiz or class not found.</p>`;
       const q = quiz.questions[s.currentIndex], qAns = (s.answers && s.answers[s.currentIndex]) || {};
-      const counts = { A:0, B:0, C:0, D:0 }; Object.values(qAns).forEach(l => { if (counts[l] !== undefined) counts[l]++; });
+      const absentMap = s.absent || {};
+      const counts = { A:0, B:0, C:0, D:0 };
+      Object.entries(qAns).forEach(([seat, l]) => { if (!absentMap[seat] && counts[l] !== undefined) counts[l]++; });
       const students = Object.values(cls.students || {}).sort((a, b) => a.seat - b.seat);
-      const totalCount = students.length;
-      const scannedCount = students.filter(st => qAns[st.seat]).length;
-      const notScannedCount = totalCount - scannedCount;
+      const presentStudents = students.filter(st => !absentMap[st.seat]);
+      const absentCount = students.length - presentStudents.length;
+      const scannedCount = presentStudents.filter(st => qAns[st.seat]).length;
+      const notScannedCount = presentStudents.length - scannedCount;
       el.innerHTML = `
         <div class="toolbar">
-          <div>
-            <h2 style="margin:0;">▶ ${escapeHtml(quiz.title)} — ${escapeHtml(cls.name)}</h2>
-            <span class="badge">Q ${s.currentIndex + 1} / ${quiz.questions.length}</span>
-            <span class="badge badge-mint">Scanned: ${scannedCount} / ${totalCount}</span>
-            <span class="badge badge-peach">Not Scanned: ${notScannedCount}</span>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:1.1rem;">▶ ${escapeHtml(quiz.title)} — ${escapeHtml(cls.name)}</strong>
+            <span class="badge">Q ${s.currentIndex + 1}/${quiz.questions.length}</span>
+            <span class="badge badge-mint">Scanned: ${scannedCount}/${presentStudents.length}</span>
+            <span class="badge badge-peach">Left: ${notScannedCount}</span>
+            ${absentCount ? `<span class="badge badge-gray">Absent: ${absentCount}</span>` : ''}
           </div>
-          <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button class="btn btn-sm btn-yellow" onclick="updateSession({locked: !STATE.activeSession.locked})">${s.locked ? '🔓 Unlock' : '🔒 Lock Answers'}</button>
-            <button class="btn btn-sm btn-lavender-solid" onclick="revealAnswerWithParty()">${s.revealed ? 'Hide Answer' : '🎉 Reveal Correct'}</button>
+          <div style="display:flex; gap:5px; flex-wrap:wrap;">
+            <button class="btn btn-sm btn-yellow" onclick="updateSession({locked: !STATE.activeSession.locked})">${s.locked ? '🔓 Unlock' : '🔒 Lock'}</button>
+            <button class="btn btn-sm btn-lavender-solid" onclick="revealAnswerWithParty()">${s.revealed ? 'Hide Answer' : '🎉 Reveal'}</button>
             <button class="btn btn-sm btn-blue" onclick="moveLiveQuestion(-1)">◀ Prev</button>
             <button class="btn btn-sm btn-blue-solid" onclick="moveLiveQuestion(1)">Next ▶</button>
-            <button class="btn btn-sm btn-pink-solid" onclick="finishLiveQuiz()">End & Save Report</button>
+            <button class="btn btn-sm btn-pink-solid" onclick="finishLiveQuiz()">End & Save</button>
           </div>
         </div>
         <div class="live-split">
-          <div class="kawaii-card" style="padding:20px;">
-            <h2 style="margin:0;">${escapeHtml(q.text)}</h2>
-            ${q.image ? `<img src="${q.image}" style="max-height:240px; object-fit:contain; border-radius:12px;">` : ''}
-            <div class="live-layout-grid-2x2" style="margin-top:12px;">
+          <div class="kawaii-card live-question-card">
+            <h2 class="live-q-text">${escapeHtml(q.text)}</h2>
+            ${q.image ? `<img class="live-q-img" src="${q.image}">` : ''}
+            <div class="live-layout-grid-2x2">
               ${['A','B','C','D'].map(l => `
                 <div class="live-answer-card ${s.revealed && q.correct===l ? 'correct-reveal' : ''}">
                   <div class="ans-letter ans-${l}">${l}</div>
@@ -733,19 +731,31 @@
           </div>
           <div class="student-panel">
             <div class="student-stats">
-              <div class="stat-box"><strong>${scannedCount}/${totalCount}</strong>Scanned</div>
+              <div class="stat-box"><strong>${scannedCount}/${presentStudents.length}</strong>Scanned</div>
               <div class="stat-box"><strong>${notScannedCount}</strong>Not Scanned</div>
+              <div class="stat-box"><strong>${absentCount}</strong>Absent</div>
             </div>
-            ${students.map(st => {
-              const ans = qAns[st.seat];
-              const isCorrect = s.revealed && ans && ans === q.correct;
-              const isWrong = s.revealed && ans && ans !== q.correct;
-              const rowClass = isCorrect ? 'ans-correct' : (isWrong ? 'ans-wrong' : (ans ? 'scanned' : ''));
-              const rightLabel = !ans
-                ? '<span style="color:var(--text-muted);">—</span>'
-                : (s.revealed ? `<strong>${ans}</strong> ${isCorrect ? '✅' : '❌'}` : `<span class="badge badge-blue">${ans}</span>`);
-              return `<div class="student-row ${rowClass}"><span><strong>#${st.seat}</strong> ${escapeHtml(st.name)}</span><span>${rightLabel}</span></div>`;
-            }).join('')}
+            <div class="student-grid">
+              ${students.map(st => {
+                const isAbsent = !!absentMap[st.seat];
+                const ans = qAns[st.seat];
+                const isCorrect = !isAbsent && s.revealed && ans && ans === q.correct;
+                const isWrong = !isAbsent && s.revealed && ans && ans !== q.correct;
+                const rowClass = isAbsent ? 'absent' : (isCorrect ? 'ans-correct' : (isWrong ? 'ans-wrong' : (ans ? 'scanned' : '')));
+                const rightLabel = isAbsent
+                  ? `<span class="badge badge-gray">ABS</span>`
+                  : (!ans
+                      ? '<span style="color:var(--text-muted);">—</span>'
+                      : (s.revealed ? `<strong>${ans}</strong>${isCorrect ? '✅' : '❌'}` : `<span class="badge badge-blue">${ans}</span>`));
+                return `<div class="student-row ${rowClass}">
+                  <span class="student-name-wrap" title="#${st.seat} ${escapeAttr(st.name)}"><strong>#${st.seat}</strong> ${escapeHtml(st.name)}</span>
+                  <span style="display:flex; align-items:center; gap:3px; flex-shrink:0;">
+                    ${rightLabel}
+                    <button class="btn btn-xs ${isAbsent ? 'btn-mint' : 'btn-peach'}" onclick="toggleAbsent(${st.seat})" title="${isAbsent ? 'Mark Present' : 'Mark Absent'}">${isAbsent ? '↺' : 'Abs'}</button>
+                  </span>
+                </div>`;
+              }).join('')}
+            </div>
           </div>
         </div>
       `;
@@ -755,12 +765,57 @@
     async function finishLiveQuiz() {
       if (!confirm('End this live quiz and save the report to Firebase?')) return;
       const s = STATE.activeSession, quiz = STATE.quizzes[s.quizId], cls = STATE.classes[s.classId];
-      const report = { id: uid('rep'), quizTitle: quiz.title, className: cls.name, totalQuestions: quiz.questions.length, completedAt: Date.now(), results: Object.values(cls.students || {}).map(st => { let correct = 0, incorrect = 0, unanswered = 0; quiz.questions.forEach((q, qi) => { const ans = s.answers?.[qi]?.[st.seat]; if (!ans) unanswered++; else if (ans === q.correct) correct++; else incorrect++; }); return { seat: st.seat, name: st.name, correct, incorrect, unanswered, score: correct, pct: Math.round((correct / quiz.questions.length) * 100) }; }).sort((a,b) => b.score - a.score) };
+      const absentMap = s.absent || {};
+      const report = {
+        id: uid('rep'), quizTitle: quiz.title, className: cls.name, totalQuestions: quiz.questions.length, completedAt: Date.now(),
+        results: Object.values(cls.students || {}).map(st => {
+          if (absentMap[st.seat]) return { seat: st.seat, name: st.name, status: 'Absent', correct: 0, incorrect: 0, unanswered: 0, score: 0, pct: 0 };
+          let correct = 0, incorrect = 0, unanswered = 0;
+          quiz.questions.forEach((q, qi) => { const ans = s.answers?.[qi]?.[st.seat]; if (!ans) unanswered++; else if (ans === q.correct) correct++; else incorrect++; });
+          return { seat: st.seat, name: st.name, status: 'Present', correct, incorrect, unanswered, score: correct, pct: Math.round((correct / quiz.questions.length) * 100) };
+        }).sort((a,b) => (a.status === 'Absent') - (b.status === 'Absent') || b.score - a.score)
+      };
       await saveToCloud(`reports/${report.id}`, report); await STATE.db.ref(userPath('activeSession')).remove(); switchView('reports');
     }
     function renderReports(el) {
       const list = Object.values(STATE.reports).sort((a,b) => b.completedAt - a.completedAt);
-      el.innerHTML = `<div class="toolbar"><h2 style="margin:0;">📊 REPORTS</h2></div>${list.length === 0 ? `<p style="color:var(--text-muted);">No finished quiz reports yet.</p>` : list.map(r => `<div class="kawaii-card" style="margin-bottom:12px;"><div style="display:flex; justify-content:space-between; align-items:center;"><div><strong>${escapeHtml(r.quizTitle)}</strong> — ${escapeHtml(r.className)}<div style="font-size:0.78rem; color:var(--text-muted);">${new Date(r.completedAt).toLocaleString()} • ${r.totalQuestions} questions</div></div><button class="btn btn-sm btn-mint-solid" onclick="exportReportXlsx('${r.id}')">⬇ Export XLSX</button></div><table><thead><tr><th>Rank</th><th>Seat</th><th>Name</th><th>Correct</th><th>Wrong</th><th>Unanswered</th><th>%</th></tr></thead><tbody>${(r.results || []).map((st, idx) => `<tr><td>${idx === 0 ? '🏆 1' : idx + 1}</td><td>${st.seat}</td><td>${escapeHtml(st.name)}</td><td>${st.correct}</td><td>${st.incorrect}</td><td>${st.unanswered}</td><td>${st.pct}%</td></tr>`).join('')}</tbody></table></div>`).join('')}`;
+      el.innerHTML = `
+        <div class="toolbar"><h2 style="margin:0;">📊 REPORTS</h2><span style="font-size:0.82rem; color:var(--text-muted);">Delete old reports anytime to free Firebase storage.</span></div>
+        ${list.length === 0 ? `<p style="color:var(--text-muted);">No finished quiz reports yet.</p>` : list.map(r => `
+          <div class="kawaii-card" style="margin-bottom:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <div>
+                <strong>${escapeHtml(r.quizTitle)}</strong> — ${escapeHtml(r.className)}
+                <div style="font-size:0.78rem; color:var(--text-muted);">${new Date(r.completedAt).toLocaleString()} • ${r.totalQuestions} questions</div>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button class="btn btn-sm btn-mint-solid" onclick="exportReportXlsx('${r.id}')">⬇ Export XLSX</button>
+                <button class="btn btn-sm btn-pink-solid" onclick="deleteReport('${r.id}')">🗑 Delete Report</button>
+              </div>
+            </div>
+            <table>
+              <thead><tr><th>Rank</th><th>Seat</th><th>Name</th><th>Status</th><th>Correct</th><th>Wrong</th><th>Unanswered</th><th>%</th></tr></thead>
+              <tbody>${(r.results || []).map((st, idx) => `
+                <tr style="${st.status==='Absent'?'opacity:0.6;':''}">
+                  <td>${st.status==='Absent' ? '—' : (idx === 0 ? '🏆 1' : idx + 1)}</td>
+                  <td>${st.seat}</td>
+                  <td>${escapeHtml(st.name)}</td>
+                  <td>${st.status==='Absent' ? '<span class="badge badge-gray">Absent</span>' : '<span class="badge badge-mint">Present</span>'}</td>
+                  <td>${st.correct}</td>
+                  <td>${st.incorrect}</td>
+                  <td>${st.unanswered}</td>
+                  <td>${st.status==='Absent' ? '—' : st.pct + '%'}</td>
+                </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        `).join('')}
+      `;
+    }
+    async function deleteReport(id) {
+      if (!confirm('Delete this report permanently from Firebase to free up storage?')) return;
+      SoundFX.del();
+      await STATE.db.ref(userPath(`reports/${id}`)).remove();
     }
     function exportReportXlsx(id) { const r = STATE.reports[id]; const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(r.results), 'Results'); XLSX.writeFile(wb, `${r.quizTitle.replace(/\W+/g,'_')}_Report.xlsx`); }
     function openBackupModal() { openDynamicModal(`<div class="modal-header"><h2 style="margin:0;">💾 Full Application Backup & Restore</h2><button class="btn btn-sm btn-pink" onclick="closeModal('dynamicModal')">✕</button></div><p style="font-size:0.86rem;">Includes quizzes, images, classes, students, queues, and reports.</p><div style="display:flex; gap:10px;"><button class="btn btn-mint-solid" onclick="exportFullBackup()">⬇ Export Full Backup JSON</button><button class="btn btn-peach" onclick="document.getElementById('restoreInput').click()">⬆ Restore Backup</button></div><input type="file" id="restoreInput" accept=".json" style="display:none;" onchange="restoreFullBackup(event)">`); }
