@@ -15,6 +15,39 @@
     header { padding: 10px 16px; background: #3E3047; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
     .stage { position: relative; flex: 1; min-height: 0; background: #000; display: flex; align-items: center; justify-content: center; overflow: hidden; }
     video, canvas { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+
+    /* Visible Centered Detecting Scan Square */
+    .scan-reticle {
+      position: relative;
+      z-index: 5;
+      width: min(72vw, 72vh);
+      height: min(72vw, 72vh);
+      max-width: 420px;
+      max-height: 420px;
+      border: 3px dashed rgba(191, 244, 212, 0.9);
+      border-radius: 22px;
+      box-shadow: 0 0 0 2000px rgba(0, 0, 0, 0.25);
+      pointer-events: none;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 12px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .scan-reticle.detected {
+      border-color: #38C172;
+      border-style: solid;
+      transform: scale(1.02);
+    }
+    .scan-reticle span {
+      background: rgba(45, 35, 51, 0.78);
+      color: #BFF4D4;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 99px;
+    }
+
     .badge { padding: 4px 10px; border-radius: 99px; font-size: 0.8rem; font-weight: 700; background: #9B72FF; }
     .controls { padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: #3E3047; display: flex; gap: 10px; justify-content: space-between; align-items: center; flex-wrap: wrap; flex-shrink: 0; position: relative; z-index: 10; }
     button { border: none; padding: 12px 18px; border-radius: 12px; font-weight: 700; font-size: 1rem; cursor: pointer; background: #BFF4D4; color: #2D2333; }
@@ -29,6 +62,7 @@
   <div class="stage">
     <video id="video" playsinline autoplay muted></video>
     <canvas id="overlay"></canvas>
+    <div id="reticle" class="scan-reticle"><span id="reticleText">Align QR cards inside square</span></div>
   </div>
   <div id="log">Point the rear iPad camera at multiple QUIZORA cards (1–50).</div>
   <div class="controls">
@@ -105,6 +139,8 @@
     function scanLoop(now) {
       const video = document.getElementById('video');
       const overlay = document.getElementById('overlay');
+      const reticle = document.getElementById('reticle');
+      const reticleText = document.getElementById('reticleText');
 
       if (video.readyState === video.HAVE_ENOUGH_DATA && now - lastFrameTime >= 80) {
         lastFrameTime = now;
@@ -136,8 +172,9 @@
             const ans = angleToAnswer(tr.x - tl.x, tr.y - tl.y);
             found.push({ seat, ans });
 
+            // Bright green detecting square around each scanned card
             oCtx.strokeStyle = '#38C172';
-            oCtx.lineWidth = 4;
+            oCtx.lineWidth = 6;
             oCtx.beginPath();
             oCtx.moveTo(tl.x, tl.y);
             oCtx.lineTo(tr.x, tr.y);
@@ -147,15 +184,14 @@
             oCtx.stroke();
 
             oCtx.fillStyle = '#38C172';
-            oCtx.fillRect(tl.x, Math.max(0, tl.y - 26), 88, 24);
+            oCtx.fillRect(tl.x, Math.max(0, tl.y - 28), 96, 26);
             oCtx.fillStyle = '#fff';
-            oCtx.font = 'bold 16px Balsamiq Sans';
-            oCtx.fillText(`#${seat}: ${ans}`, tl.x + 6, Math.max(17, tl.y - 8));
+            oCtx.font = 'bold 17px Balsamiq Sans';
+            oCtx.fillText(`#${seat}: ${ans}`, tl.x + 7, Math.max(19, tl.y - 9));
 
             submitAnswer(seat, ans);
           }
 
-          // Mask out this detected QR code so the next pass finds other students' cards
           const xs = [tl.x, tr.x, br.x, bl.x];
           const ys = [tl.y, tr.y, br.y, bl.y];
           const pad = 4;
@@ -168,6 +204,13 @@
         }
 
         document.getElementById('detectedCount').textContent = `Cards in frame: ${found.length}`;
+        if (found.length > 0) {
+          reticle.classList.add('detected');
+          reticleText.textContent = `Detected ${found.length} card(s)!`;
+        } else {
+          reticle.classList.remove('detected');
+          reticleText.textContent = 'Align QR cards inside square';
+        }
       }
       requestAnimationFrame(scanLoop);
     }
