@@ -135,8 +135,8 @@
     /* Live Quiz Split Layout (Question Left + Students Right) */
     .live-split { display: grid; grid-template-columns: 1fr 330px; gap: 16px; align-items: start; }
     .live-layout-grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .live-answer-card { padding: 14px; border-radius: 16px; border: 3px solid var(--border-soft); background: #FFFDFB; display: flex; align-items: center; gap: 12px; font-size: 1.1rem; font-weight: 700; }
-    .live-answer-card.correct-reveal { border-color: var(--pastel-mint-dark); background: var(--pastel-mint); }
+    .live-answer-card { padding: 14px; border-radius: 16px; border: 3px solid var(--border-soft); background: #FFFDFB; display: flex; align-items: center; gap: 12px; font-size: 1.1rem; font-weight: 700; transition: transform 0.25s ease; }
+    .live-answer-card.correct-reveal { border-color: var(--pastel-mint-dark); background: var(--pastel-mint); transform: scale(1.03); box-shadow: 0 0 18px rgba(56, 193, 114, 0.45); }
     .ans-letter { width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; flex-shrink: 0; }
     .ans-A { background: #FF758F; } .ans-B { background: #4DA8FF; } .ans-C { background: #38C172; } .ans-D { background: #FF8C42; }
 
@@ -148,6 +148,9 @@
     .student-row.scanned { border-color: var(--pastel-blue-dark); background: #F0F8FF; }
     .student-row.ans-correct { border-color: var(--pastel-mint-dark); background: var(--pastel-mint); }
     .student-row.ans-wrong { border-color: var(--pastel-pink-dark); background: #FFE8ED; }
+
+    /* Party Popper Confetti Overlay Canvas */
+    #confettiCanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9999; }
 
     /* A4 QR Print Sets — Explicit 2 Large QR Cards per Printable Page */
     .qr-print-pages { display: flex; flex-direction: column; gap: 22px; }
@@ -182,7 +185,7 @@
         margin: 0 !important; padding: 0 !important;
         background: #fff !important; overflow: visible !important; display: block !important;
       }
-      header, aside, main, .app-container, .no-print, .modal-header, #setupModal { display: none !important; }
+      header, aside, main, .app-container, .no-print, .modal-header, #setupModal, #confettiCanvas { display: none !important; }
       #dynamicModal, #dynamicModal.open {
         display: block !important;
         position: static !important;
@@ -241,6 +244,7 @@
   </style>
 </head>
 <body>
+  <canvas id="confettiCanvas"></canvas>
   <header>
     <div class="header-left">
       <span class="maker-badge">✨ Made by Teacher Mikee</span>
@@ -310,29 +314,84 @@
     const SoundFX = {
       enabled: true, volume: 0.5, ctx: null,
       init() { if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)(); },
-      tone(freq, dur, type = 'sine', slideTo = null) {
+      tone(freq, dur, type = 'sine', slideTo = null, delay = 0) {
         if (!this.enabled) return;
-        try {
-          this.init();
-          if (this.ctx.state === 'suspended') this.ctx.resume();
-          const osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
-          osc.type = type; osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
-          if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, this.ctx.currentTime + dur);
-          gain.gain.setValueAtTime(this.volume * 0.25, this.ctx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + dur);
-          osc.connect(gain); gain.connect(this.ctx.destination);
-          osc.start(); osc.stop(this.ctx.currentTime + dur);
-        } catch (e) {}
+        setTimeout(() => {
+          try {
+            this.init();
+            if (this.ctx.state === 'suspended') this.ctx.resume();
+            const now = this.ctx.currentTime;
+            const osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
+            osc.type = type; osc.frequency.setValueAtTime(freq, now);
+            if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + dur);
+            gain.gain.setValueAtTime(this.volume * 0.22, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+            osc.connect(gain); gain.connect(this.ctx.destination);
+            osc.start(now); osc.stop(now + dur);
+          } catch (e) {}
+        }, delay);
       },
       click() { this.tone(520, 0.07, 'sine', 680); },
       open() { this.tone(360, 0.12, 'triangle', 580); },
       close() { this.tone(540, 0.1, 'triangle', 320); },
-      save() { this.tone(523, 0.1); setTimeout(() => this.tone(659, 0.14), 80); },
-      add() { this.tone(440, 0.09); setTimeout(() => this.tone(587, 0.12), 70); },
+      save() { this.tone(523, 0.1); this.tone(659, 0.14, 'sine', null, 80); },
+      add() { this.tone(440, 0.09); this.tone(587, 0.12, 'sine', null, 70); },
       del() { this.tone(280, 0.15, 'sawtooth', 160); },
-      start() { this.tone(392, 0.1); setTimeout(() => this.tone(523, 0.12), 100); setTimeout(() => this.tone(659, 0.22), 200); },
-      reveal() { this.tone(587, 0.12, 'triangle'); setTimeout(() => this.tone(880, 0.24, 'triangle'), 110); }
+      start() { this.tone(392, 0.1); this.tone(523, 0.12, 'sine', null, 100); this.tone(659, 0.22, 'sine', null, 200); },
+      /* Retro Arcade Winning Fanfare + Sparkle! */
+      arcadeWin() {
+        this.tone(523.25, 0.09, 'square', null, 0);    // C5
+        this.tone(659.25, 0.09, 'square', null, 85);   // E5
+        this.tone(783.99, 0.09, 'square', null, 170);  // G5
+        this.tone(1046.5, 0.18, 'square', null, 255);  // C6
+        this.tone(783.99, 0.09, 'square', null, 415);  // G5
+        this.tone(1046.5, 0.38, 'square', 1174.66, 500); // C6 -> D6 shine!
+        this.tone(1318.5, 0.28, 'triangle', 1567.98, 560); // Sparkle overtone
+      }
     };
+
+    /* Full-Screen Party Popper Confetti Cannon */
+    let confettiParticles = [];
+    let confettiAnimId = null;
+    function firePartyPoppers() {
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#FF758F', '#9B72FF', '#4DA8FF', '#38C172', '#FF8C42', '#FFD93D', '#FF9CEE'];
+      for (let i = 0; i < 110; i++) {
+        const fromLeft = i % 2 === 0;
+        confettiParticles.push({
+          x: fromLeft ? 20 : canvas.width - 20,
+          y: canvas.height - 20,
+          vx: (fromLeft ? 1 : -1) * (4 + Math.random() * 11),
+          vy: -(9 + Math.random() * 11),
+          size: 7 + Math.random() * 7,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 14,
+          life: 140 + Math.random() * 45
+        });
+      }
+      if (!confettiAnimId) animateConfetti(ctx, canvas);
+    }
+    function animateConfetti(ctx, canvas) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confettiParticles = confettiParticles.filter(p => p.life > 0);
+      for (const p of confettiParticles) {
+        p.x += p.vx; p.y += p.vy; p.vy += 0.28; p.rot += p.vrot; p.life--;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = Math.min(1, p.life / 40);
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        ctx.restore();
+      }
+      if (confettiParticles.length > 0) confettiAnimId = requestAnimationFrame(() => animateConfetti(ctx, canvas));
+      else { ctx.clearRect(0, 0, canvas.width, canvas.height); confettiAnimId = null; }
+    }
+
     function toggleSound() { SoundFX.enabled = !SoundFX.enabled; document.getElementById('soundToggleBtn').textContent = SoundFX.enabled ? '🔊 ON' : '🔇 OFF'; if (SoundFX.enabled) SoundFX.click(); }
     function setVolume(v) { SoundFX.volume = parseFloat(v); SoundFX.click(); }
     const CONFIG_KEY = 'quizora_firebase_config';
@@ -498,15 +557,71 @@
     function openClassDetail(clsId) {
       const c = STATE.classes[clsId]; if (!c) return;
       const students = Object.values(c.students || {}).sort((a,b) => a.seat - b.seat);
-      openDynamicModal(`<div class="modal-header"><h2 style="margin:0;">🏫 ${escapeHtml(c.name)} (${students.length}/50)</h2><button class="btn btn-sm btn-pink" onclick="closeModal('dynamicModal')">✕</button></div><table><thead><tr><th>Seat / QR Card #</th><th>Student Name</th><th>Action</th></tr></thead><tbody>${students.map(s => `<tr><td><span class="badge">Card ${s.seat}</span></td><td>${escapeHtml(s.name)}</td><td><button class="btn btn-sm btn-pink" onclick="removeStudent('${clsId}', ${s.seat})">Remove</button></td></tr>`).join('')}</tbody></table>`);
+      const qList = STATE.queues[clsId] || [];
+      openDynamicModal(`
+        <div class="modal-header">
+          <h2 style="margin:0;">🏫 ${escapeHtml(c.name)} (${students.length}/50)</h2>
+          <button class="btn btn-sm btn-pink" onclick="closeModal('dynamicModal')">✕</button>
+        </div>
+        ${qList.length > 0 ? `
+          <div style="margin-bottom:14px;">
+            <h3 style="margin:0 0 8px;">Queued Quizzes (${qList.length})</h3>
+            ${qList.map((item, qi) => {
+              const qObj = STATE.quizzes[item.quizId];
+              return `<div class="student-row" style="background:#FFFDFB;">
+                <span><strong>${escapeHtml(qObj ? qObj.title : 'Deleted Quiz')}</strong></span>
+                <span style="display:flex; gap:6px;">
+                  ${qObj ? `<button class="btn btn-sm btn-mint-solid" onclick="launchLiveSession('${item.quizId}','${clsId}')">▶ Play</button>` : ''}
+                  <button class="btn btn-sm btn-pink" onclick="removeFromQueue('${clsId}', ${qi})">Remove</button>
+                </span>
+              </div>`;
+            }).join('')}
+          </div>
+        ` : `<p style="font-size:0.85rem; color:var(--text-muted); margin-top:0;">No quizzes queued yet. Tap <strong>ADD TO QUEUE</strong> on any quiz in your library.</p>`}
+        <h3 style="margin:8px 0 4px;">Students</h3>
+        <table><thead><tr><th>Seat / QR Card #</th><th>Student Name</th><th>Action</th></tr></thead><tbody>${students.map(s => `<tr><td><span class="badge">Card ${s.seat}</span></td><td>${escapeHtml(s.name)}</td><td><button class="btn btn-sm btn-pink" onclick="removeStudent('${clsId}', ${s.seat})">Remove</button></td></tr>`).join('')}</tbody></table>
+      `);
+    }
+    async function removeFromQueue(clsId, idx) {
+      const updated = [...(STATE.queues[clsId] || [])];
+      updated.splice(idx, 1);
+      await saveToCloud(`queues/${clsId}`, updated);
+      openClassDetail(clsId);
     }
     async function removeStudent(clsId, seat) { SoundFX.del(); await STATE.db.ref(userPath(`classes/${clsId}/students/${seat}`)).remove(); openClassDetail(clsId); }
     async function deleteClass(clsId) { if (!confirm('Delete this class?')) return; SoundFX.del(); await STATE.db.ref(userPath(`classes/${clsId}`)).remove(); }
+
+    /* One-Tap Visual Class Picker for "Add to Queue" */
     function addToQueuePrompt(quizId) {
-      const classes = Object.entries(STATE.classes).map(([key, c]) => ({ ...c, id: key })); if (!classes.length) return alert('Create a class first.');
-      const clsName = prompt('Enter exact class name to queue:\n' + classes.map(c => c.name).join(', '));
-      const cls = classes.find(c => c.name === clsName); if (!cls) return;
-      saveToCloud(`queues/${cls.id}`, [...(STATE.queues[cls.id] || []), { quizId, addedAt: Date.now(), status: 'new' }]);
+      const classes = Object.entries(STATE.classes).map(([key, c]) => ({ ...c, id: key }));
+      if (!classes.length) return alert('Create a class first in YOUR CLASSES!');
+      const quiz = STATE.quizzes[quizId];
+      openDynamicModal(`
+        <div class="modal-header">
+          <h2 style="margin:0;">📥 Queue "${escapeHtml(quiz ? quiz.title : 'Quiz')}"</h2>
+          <button class="btn btn-sm btn-pink" onclick="closeModal('dynamicModal')">✕</button>
+        </div>
+        <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0;">Tap any class below to add this quiz to its queue automatically:</p>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          ${classes.map(c => {
+            const existing = (STATE.queues[c.id] || []).some(item => item.quizId === quizId);
+            const count = Object.keys(c.students || {}).length;
+            return `<button class="btn ${existing ? 'btn-mint' : 'btn-blue'}" style="width:100%; justify-content:space-between; padding:12px 16px;" onclick="queueQuizForClass('${quizId}','${c.id}')">
+              <span><strong>${escapeHtml(c.name)}</strong> (${count} students)</span>
+              <span>${existing ? '✅ Queued' : '+ Add'}</span>
+            </button>`;
+          }).join('')}
+        </div>
+      `);
+    }
+    async function queueQuizForClass(quizId, classId) {
+      const current = STATE.queues[classId] || [];
+      if (current.some(item => item.quizId === quizId)) {
+        closeModal('dynamicModal');
+        return;
+      }
+      await saveToCloud(`queues/${classId}`, [...current, { quizId, addedAt: Date.now(), status: 'new' }]);
+      addToQueuePrompt(quizId);
     }
 
     /* Automatic 2-per-A4 Printing Sets with Extra-Large 310px QR Codes */
@@ -535,15 +650,11 @@
       renderQrSet('1-10');
       document.getElementById('qrSetSelect').value = '1-10';
     }
-
     function renderQrSet(rangeStr) {
       const container = document.getElementById('qrPrintPages');
       container.innerHTML = '';
       let start = 1, end = 50;
-      if (rangeStr !== 'all') {
-        const parts = rangeStr.split('-').map(Number);
-        start = parts[0]; end = parts[1];
-      }
+      if (rangeStr !== 'all') { const parts = rangeStr.split('-').map(Number); start = parts[0]; end = parts[1]; }
       for (let i = start; i <= end; i += 2) {
         const pageDiv = document.createElement('div');
         pageDiv.className = 'qr-print-page';
@@ -551,30 +662,16 @@
         pageLabel.className = 'qr-page-label no-print';
         pageLabel.textContent = `A4 Page — Cards #${i}${i + 1 <= end ? ' & #' + (i + 1) : ''}`;
         pageDiv.appendChild(pageLabel);
-
         for (let j = i; j < i + 2 && j <= end; j++) {
           const card = document.createElement('div');
           card.className = 'qr-card-item';
-          card.innerHTML = `
-            <div style="font-size:1.45rem; font-weight:700; margin-bottom:6px;">QUIZORA CARD #${j}</div>
-            <div class="qr-compass">
-              <div class="qr-side-label" style="grid-area:top;">A</div>
-              <div class="qr-side-label" style="grid-area:left;">D</div>
-              <div class="qr-code-holder" id="qr_box_${j}" style="grid-area:qr;"></div>
-              <div class="qr-side-label" style="grid-area:right;">B</div>
-              <div class="qr-side-label" style="grid-area:bottom;">C</div>
-            </div>
-          `;
+          card.innerHTML = `<div style="font-size:1.45rem; font-weight:700; margin-bottom:6px;">QUIZORA CARD #${j}</div><div class="qr-compass"><div class="qr-side-label" style="grid-area:top;">A</div><div class="qr-side-label" style="grid-area:left;">D</div><div class="qr-code-holder" id="qr_box_${j}" style="grid-area:qr;"></div><div class="qr-side-label" style="grid-area:right;">B</div><div class="qr-side-label" style="grid-area:bottom;">C</div></div>`;
           pageDiv.appendChild(card);
         }
         container.appendChild(pageDiv);
       }
       for (let j = start; j <= end; j++) {
-        new QRCode(document.getElementById(`qr_box_${j}`), {
-          text: `QUIZORA:CARD:${j}`,
-          width: 310, height: 310,
-          correctLevel: QRCode.CorrectLevel.H
-        });
+        new QRCode(document.getElementById(`qr_box_${j}`), { text: `QUIZORA:CARD:${j}`, width: 310, height: 310, correctLevel: QRCode.CorrectLevel.H });
       }
     }
 
@@ -584,6 +681,16 @@
     }
     async function launchLiveSession(quizId, classId) { SoundFX.start(); await saveToCloud('activeSession', { id: uid('sess'), quizId, classId, currentIndex: 0, status: 'active', locked: false, revealed: false, answers: {}, startedAt: Date.now() }); closeModal('dynamicModal'); openLiveDashboard(); }
     function openLiveDashboard() { if (!STATE.activeSession) return; STATE.view = 'live'; renderView(); }
+    function revealAnswerWithParty() {
+      const willReveal = !STATE.activeSession.revealed;
+      if (willReveal) {
+        SoundFX.arcadeWin();
+        firePartyPoppers();
+      } else {
+        SoundFX.click();
+      }
+      updateSession({ revealed: willReveal });
+    }
     function renderLiveDashboard(el) {
       const s = STATE.activeSession; if (!s) return switchView('library');
       const quiz = STATE.quizzes[s.quizId], cls = STATE.classes[s.classId];
@@ -604,7 +711,7 @@
           </div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
             <button class="btn btn-sm btn-yellow" onclick="updateSession({locked: !STATE.activeSession.locked})">${s.locked ? '🔓 Unlock' : '🔒 Lock Answers'}</button>
-            <button class="btn btn-sm btn-lavender-solid" onclick="SoundFX.reveal(); updateSession({revealed: !STATE.activeSession.revealed})">${s.revealed ? 'Hide Answer' : '✨ Reveal Correct'}</button>
+            <button class="btn btn-sm btn-lavender-solid" onclick="revealAnswerWithParty()">${s.revealed ? 'Hide Answer' : '🎉 Reveal Correct'}</button>
             <button class="btn btn-sm btn-blue" onclick="moveLiveQuestion(-1)">◀ Prev</button>
             <button class="btn btn-sm btn-blue-solid" onclick="moveLiveQuestion(1)">Next ▶</button>
             <button class="btn btn-sm btn-pink-solid" onclick="finishLiveQuiz()">End & Save Report</button>
@@ -636,9 +743,7 @@
               const rowClass = isCorrect ? 'ans-correct' : (isWrong ? 'ans-wrong' : (ans ? 'scanned' : ''));
               const rightLabel = !ans
                 ? '<span style="color:var(--text-muted);">—</span>'
-                : (s.revealed
-                    ? `<strong>${ans}</strong> ${isCorrect ? '✅' : '❌'}`
-                    : `<span class="badge badge-blue">${ans}</span>`);
+                : (s.revealed ? `<strong>${ans}</strong> ${isCorrect ? '✅' : '❌'}` : `<span class="badge badge-blue">${ans}</span>`);
               return `<div class="student-row ${rowClass}"><span><strong>#${st.seat}</strong> ${escapeHtml(st.name)}</span><span>${rightLabel}</span></div>`;
             }).join('')}
           </div>
