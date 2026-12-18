@@ -119,30 +119,76 @@
     label { font-weight: 700; font-size: 0.85rem; display: block; margin-bottom: 4px; color: var(--text-muted); }
     .modal-backdrop { position: fixed; inset: 0; background: rgba(74, 59, 76, 0.45); backdrop-filter: blur(3px); display: none; align-items: center; justify-content: center; z-index: 500; padding: 16px; }
     .modal-backdrop.open { display: flex; }
-    .modal { background: #fff; border-radius: var(--radius-lg); max-width: 920px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 22px; border: 3px solid var(--pastel-lavender); box-shadow: 0 20px 50px rgba(0,0,0,0.2); }
+    .modal { background: #fff; border-radius: var(--radius-lg); max-width: 960px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 22px; border: 3px solid var(--pastel-lavender); box-shadow: 0 20px 50px rgba(0,0,0,0.2); }
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 2px dashed var(--border-soft); padding-bottom: 10px; }
     .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
     .badge { padding: 3px 9px; border-radius: 99px; font-size: 0.76rem; font-weight: 700; background: var(--pastel-blue); }
     .badge-mint { background: var(--pastel-mint); }
     .badge-pink { background: var(--pastel-pink); }
+    .badge-peach { background: var(--pastel-peach); }
     table { width: 100%; border-collapse: collapse; margin-top: 10px; }
     th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border-soft); font-size: 0.9rem; }
     th { background: var(--bg-cream); color: var(--text-muted); }
     .img-dropzone { border: 2px dashed var(--pastel-lavender-dark); border-radius: 12px; padding: 8px; text-align: center; background: #FAF7FF; cursor: pointer; font-size: 0.8rem; }
     .img-preview { max-height: 110px; max-width: 100%; border-radius: 8px; margin-top: 6px; object-fit: contain; }
+
+    /* Live Quiz Split Layout (Question Left + Students Right) */
+    .live-split { display: grid; grid-template-columns: 1fr 330px; gap: 16px; align-items: start; }
     .live-layout-grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .live-answer-card { padding: 14px; border-radius: 16px; border: 3px solid var(--border-soft); background: #FFFDFB; display: flex; align-items: center; gap: 12px; font-size: 1.1rem; font-weight: 700; }
     .live-answer-card.correct-reveal { border-color: var(--pastel-mint-dark); background: var(--pastel-mint); }
     .ans-letter { width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; flex-shrink: 0; }
     .ans-A { background: #FF758F; } .ans-B { background: #4DA8FF; } .ans-C { background: #38C172; } .ans-D { background: #FF8C42; }
-    .qr-print-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-    .qr-card-item { border: 2px dashed #aaa; border-radius: 14px; padding: 14px; background: #fff; display: flex; flex-direction: column; align-items: center; page-break-inside: avoid; }
-    .qr-compass { display: grid; grid-template-areas: ". top ." "left qr right" ". bottom ."; align-items: center; justify-items: center; gap: 6px; }
-    .qr-side-label { font-size: 1.4rem; font-weight: 700; color: #000; }
+
+    .student-panel { background: #FAF7FF; border: 2px solid var(--border-soft); border-radius: var(--radius-md); padding: 12px; max-height: calc(100vh - 240px); overflow-y: auto; }
+    .student-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+    .stat-box { background: #fff; border: 2px solid var(--border-soft); border-radius: 10px; padding: 6px; text-align: center; font-size: 0.78rem; }
+    .stat-box strong { display: block; font-size: 1.15rem; }
+    .student-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; margin-bottom: 6px; border-radius: 10px; background: #fff; border: 2px solid var(--border-soft); font-size: 0.85rem; }
+    .student-row.scanned { border-color: var(--pastel-blue-dark); background: #F0F8FF; }
+    .student-row.ans-correct { border-color: var(--pastel-mint-dark); background: var(--pastel-mint); }
+    .student-row.ans-wrong { border-color: var(--pastel-pink-dark); background: #FFE8ED; }
+
+    /* A4 QR Print Layout — EXACTLY 2 LARGE QR CARDS PER PAGE */
+    .qr-print-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    .qr-card-item {
+      border: 3px dashed #555;
+      border-radius: 18px;
+      padding: 18px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .qr-compass { display: grid; grid-template-areas: ". top ." "left qr right" ". bottom ."; align-items: center; justify-items: center; gap: 10px; }
+    .qr-side-label { font-size: 2.2rem; font-weight: 700; color: #000; line-height: 1; }
     @media print {
+      @page { size: A4 portrait; margin: 10mm; }
       header, aside, .no-print, .modal-header { display: none !important; }
-      body, main, .app-container, .modal-backdrop, .modal { background: #fff !important; border: none !important; box-shadow: none !important; max-height: none !important; overflow: visible !important; padding: 0 !important; margin: 0 !important; display: block !important; }
-      .qr-print-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      body, main, .app-container, .modal-backdrop, .modal {
+        background: #fff !important; border: none !important; box-shadow: none !important;
+        max-height: none !important; overflow: visible !important; padding: 0 !important; margin: 0 !important; display: block !important;
+      }
+      .qr-print-grid { display: block !important; }
+      .qr-card-item {
+        height: 132mm;
+        margin-bottom: 8mm;
+        border: 2px dashed #000;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+      .qr-card-item:nth-child(2n) {
+        page-break-after: always;
+        break-after: page;
+        margin-bottom: 0;
+      }
+    }
+    @media (max-width: 1000px) {
+      .live-split { grid-template-columns: 1fr; }
+      .student-panel { max-height: 360px; }
     }
     @media (max-width: 900px) {
       .app-container { flex-direction: column; }
@@ -181,7 +227,7 @@
       </div>
       <div class="nav-card" style="font-size:0.82rem; color:var(--text-muted);">
         <div><strong>Reusable QR Cards</strong></div>
-        <p style="margin:4px 0;">Cards 1–50 identify seat numbers only. They work across every class and imported quiz.</p>
+        <p style="margin:4px 0;">2 large QR cards per A4 sheet (Cards 1–50). Work across every class and quiz.</p>
         <button class="btn btn-sm btn-mint" onclick="openQrModal()">🖨 Print QR Cards</button>
         <a href="scanner.html" target="_blank" class="btn btn-sm btn-blue" style="text-decoration:none; justify-content:center;">📷 Open Scanner</a>
       </div>
@@ -422,13 +468,13 @@
       saveToCloud(`queues/${cls.id}`, [...(STATE.queues[cls.id] || []), { quizId, addedAt: Date.now(), status: 'new' }]);
     }
     function openQrModal() {
-      openDynamicModal(`<div class="modal-header no-print"><h2 style="margin:0;">🖨 Permanent Reusable QR Answer Cards (1–50)</h2><div style="display:flex; gap:8px;"><button class="btn btn-sm btn-mint-solid" onclick="window.print()">Print A4 PDF</button><button class="btn btn-sm btn-pink" onclick="closeModal('dynamicModal')">✕</button></div></div><p class="no-print" style="font-size:0.85rem; color:var(--text-muted);">Each QR code encodes ONLY <code>QUIZORA:CARD:{seatNumber}</code>. Rotate the card so your chosen letter (A, B, C, or D) is at the <strong>TOP</strong>!</p><div class="qr-print-grid" id="qrPrintGrid"></div>`);
+      openDynamicModal(`<div class="modal-header no-print"><h2 style="margin:0;">🖨 Large Reusable QR Cards (2 per A4 Page)</h2><div style="display:flex; gap:8px;"><button class="btn btn-sm btn-mint-solid" onclick="window.print()">Print A4 PDF</button><button class="btn btn-sm btn-pink" onclick="closeModal('dynamicModal')">✕</button></div></div><p class="no-print" style="font-size:0.85rem; color:var(--text-muted);">Prints <strong>2 large QR cards on each A4 page</strong> so your iPad scans effortlessly from across the room. Rotate each card so your chosen letter (A, B, C, or D) is at the <strong>TOP</strong>!</p><div class="qr-print-grid" id="qrPrintGrid"></div>`);
       const grid = document.getElementById('qrPrintGrid');
       for (let i = 1; i <= 50; i++) {
         const card = document.createElement('div'); card.className = 'qr-card-item';
-        card.innerHTML = `<div style="font-weight:700; margin-bottom:4px;">QUIZORA CARD #${i}</div><div class="qr-compass"><div class="qr-side-label" style="grid-area:top;">A</div><div class="qr-side-label" style="grid-area:left;">D</div><div id="qr_box_${i}" style="grid-area:qr;"></div><div class="qr-side-label" style="grid-area:right;">B</div><div class="qr-side-label" style="grid-area:bottom;">C</div></div>`;
+        card.innerHTML = `<div style="font-size:1.35rem; font-weight:700; margin-bottom:8px;">QUIZORA CARD #${i}</div><div class="qr-compass"><div class="qr-side-label" style="grid-area:top;">A</div><div class="qr-side-label" style="grid-area:left;">D</div><div id="qr_box_${i}" style="grid-area:qr;"></div><div class="qr-side-label" style="grid-area:right;">B</div><div class="qr-side-label" style="grid-area:bottom;">C</div></div>`;
         grid.appendChild(card);
-        new QRCode(document.getElementById(`qr_box_${i}`), { text: `QUIZORA:CARD:${i}`, width: 120, height: 120, correctLevel: QRCode.CorrectLevel.H });
+        new QRCode(document.getElementById(`qr_box_${i}`), { text: `QUIZORA:CARD:${i}`, width: 260, height: 260, correctLevel: QRCode.CorrectLevel.H });
       }
     }
     function startLiveQuizPrompt(quizId) {
@@ -443,7 +489,60 @@
       if (!quiz || !cls) return el.innerHTML = `<p>Session quiz or class not found.</p>`;
       const q = quiz.questions[s.currentIndex], qAns = (s.answers && s.answers[s.currentIndex]) || {};
       const counts = { A:0, B:0, C:0, D:0 }; Object.values(qAns).forEach(l => { if (counts[l] !== undefined) counts[l]++; });
-      el.innerHTML = `<div class="toolbar"><div><h2 style="margin:0;">▶ ${escapeHtml(quiz.title)} — ${escapeHtml(cls.name)}</h2><span class="badge">Q ${s.currentIndex + 1} / ${quiz.questions.length}</span><span class="badge badge-mint">Answered: ${Object.keys(qAns).length} / ${Object.keys(cls.students || {}).length}</span></div><div style="display:flex; gap:6px; flex-wrap:wrap;"><button class="btn btn-sm btn-yellow" onclick="updateSession({locked: !STATE.activeSession.locked})">${s.locked ? '🔓 Unlock' : '🔒 Lock Answers'}</button><button class="btn btn-sm btn-lavender-solid" onclick="SoundFX.reveal(); updateSession({revealed: !STATE.activeSession.revealed})">${s.revealed ? 'Hide Answer' : '✨ Reveal Correct'}</button><button class="btn btn-sm btn-blue" onclick="moveLiveQuestion(-1)">◀ Prev</button><button class="btn btn-sm btn-blue-solid" onclick="moveLiveQuestion(1)">Next ▶</button><button class="btn btn-sm btn-pink-solid" onclick="finishLiveQuiz()">End & Save Report</button></div></div><div class="kawaii-card" style="padding:20px;"><h2 style="margin:0;">${escapeHtml(q.text)}</h2>${q.image ? `<img src="${q.image}" style="max-height:220px; object-fit:contain; border-radius:12px;">` : ''}<div class="live-layout-grid-2x2" style="margin-top:12px;">${['A','B','C','D'].map(l => `<div class="live-answer-card ${s.revealed && q.correct===l ? 'correct-reveal' : ''}"><div class="ans-letter ans-${l}">${l}</div><div style="flex:1;">${escapeHtml(q.choices[l].text)}</div><span class="badge">${counts[l]}</span></div>`).join('')}</div></div>`;
+      const students = Object.values(cls.students || {}).sort((a, b) => a.seat - b.seat);
+      const totalCount = students.length;
+      const scannedCount = students.filter(st => qAns[st.seat]).length;
+      const notScannedCount = totalCount - scannedCount;
+      el.innerHTML = `
+        <div class="toolbar">
+          <div>
+            <h2 style="margin:0;">▶ ${escapeHtml(quiz.title)} — ${escapeHtml(cls.name)}</h2>
+            <span class="badge">Q ${s.currentIndex + 1} / ${quiz.questions.length}</span>
+            <span class="badge badge-mint">Scanned: ${scannedCount} / ${totalCount}</span>
+            <span class="badge badge-peach">Not Scanned: ${notScannedCount}</span>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-sm btn-yellow" onclick="updateSession({locked: !STATE.activeSession.locked})">${s.locked ? '🔓 Unlock' : '🔒 Lock Answers'}</button>
+            <button class="btn btn-sm btn-lavender-solid" onclick="SoundFX.reveal(); updateSession({revealed: !STATE.activeSession.revealed})">${s.revealed ? 'Hide Answer' : '✨ Reveal Correct'}</button>
+            <button class="btn btn-sm btn-blue" onclick="moveLiveQuestion(-1)">◀ Prev</button>
+            <button class="btn btn-sm btn-blue-solid" onclick="moveLiveQuestion(1)">Next ▶</button>
+            <button class="btn btn-sm btn-pink-solid" onclick="finishLiveQuiz()">End & Save Report</button>
+          </div>
+        </div>
+        <div class="live-split">
+          <div class="kawaii-card" style="padding:20px;">
+            <h2 style="margin:0;">${escapeHtml(q.text)}</h2>
+            ${q.image ? `<img src="${q.image}" style="max-height:240px; object-fit:contain; border-radius:12px;">` : ''}
+            <div class="live-layout-grid-2x2" style="margin-top:12px;">
+              ${['A','B','C','D'].map(l => `
+                <div class="live-answer-card ${s.revealed && q.correct===l ? 'correct-reveal' : ''}">
+                  <div class="ans-letter ans-${l}">${l}</div>
+                  <div style="flex:1;">${escapeHtml(q.choices[l].text)}</div>
+                  <span class="badge">${counts[l]}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <div class="student-panel">
+            <div class="student-stats">
+              <div class="stat-box"><strong>${scannedCount}/${totalCount}</strong>Scanned</div>
+              <div class="stat-box"><strong>${notScannedCount}</strong>Not Scanned</div>
+            </div>
+            ${students.map(st => {
+              const ans = qAns[st.seat];
+              const isCorrect = s.revealed && ans && ans === q.correct;
+              const isWrong = s.revealed && ans && ans !== q.correct;
+              const rowClass = isCorrect ? 'ans-correct' : (isWrong ? 'ans-wrong' : (ans ? 'scanned' : ''));
+              const rightLabel = !ans
+                ? '<span style="color:var(--text-muted);">—</span>'
+                : (s.revealed
+                    ? `<strong>${ans}</strong> ${isCorrect ? '✅' : '❌'}`
+                    : `<span class="badge badge-blue">${ans}</span>`);
+              return `<div class="student-row ${rowClass}"><span><strong>#${st.seat}</strong> ${escapeHtml(st.name)}</span><span>${rightLabel}</span></div>`;
+            }).join('')}
+          </div>
+        </div>
+      `;
     }
     async function updateSession(patch) { await STATE.db.ref(userPath('activeSession')).update(patch); }
     async function moveLiveQuestion(dir) { const s = STATE.activeSession, next = s.currentIndex + dir; if (next < 0 || next >= STATE.quizzes[s.quizId].questions.length) return; await updateSession({ currentIndex: next, locked: false, revealed: false }); }
