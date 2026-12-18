@@ -343,7 +343,7 @@
     function closeModal(id) { SoundFX.close(); document.getElementById(id).classList.remove('open'); }
     function openDynamicModal(html) { SoundFX.open(); document.getElementById('dynamicModalContent').innerHTML = html; document.getElementById('dynamicModal').classList.add('open'); }
     function renderLibrary(el) {
-      let list = Object.values(STATE.quizzes);
+      let list = Object.entries(STATE.quizzes).map(([key, q]) => ({ ...q, id: key }));
       if (STATE.searchQuery) { const q = STATE.searchQuery.toLowerCase(); list = list.filter(x => (x.title || '').toLowerCase().includes(q) || (x.subject || '').toLowerCase().includes(q)); }
       list.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
       el.innerHTML = `<div class="toolbar"><div><h2 style="margin:0;">📚 YOUR LIBRARY</h2><span style="font-size:0.85rem; color:var(--text-muted);">${list.length} quiz set(s) synced to cloud</span></div><div style="display:flex; gap:8px; flex-wrap:wrap;"><input type="text" placeholder="Search quizzes..." value="${STATE.searchQuery}" oninput="STATE.searchQuery=this.value; renderLibrary(document.getElementById('mainContent'))" style="width:180px;"><button class="btn btn-mint-solid" onclick="openQuizEditor()">+ CREATE QUIZ</button><button class="btn btn-blue" onclick="triggerImportQuiz()">⬇ IMPORT QUIZ</button><button class="btn btn-peach" onclick="exportAllQuizzes()">⬆ EXPORT ALL</button></div></div>${list.length === 0 ? `<div style="text-align:center; padding:50px 20px; color:var(--text-muted);"><div style="font-size:3rem;">🌸</div><h3>No quizzes yet!</h3><p>Create your first kawaii quiz or import a <strong>.quizora.json</strong> file.</p></div>` : `<div class="grid-cards">${list.map(q => `<div class="kawaii-card">${q.coverImage ? `<img class="card-cover" src="${q.coverImage}" />` : ''}<div style="display:flex; justify-content:space-between; align-items:start;"><strong style="font-size:1.05rem;">${escapeHtml(q.title)}</strong><span class="badge">${(q.questions || []).length} Qs</span></div><div style="font-size:0.8rem; color:var(--text-muted);">${q.subject ? `${escapeHtml(q.subject)} • ` : ''}${q.grade ? escapeHtml(q.grade) : 'General'}</div><div style="font-size:0.75rem; color:var(--text-muted);">Updated: ${new Date(q.updatedAt || Date.now()).toLocaleDateString()}</div><div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:auto;"><button class="btn btn-sm btn-blue" onclick="previewQuiz('${q.id}')">PREVIEW</button><button class="btn btn-sm btn-mint-solid" onclick="startLiveQuizPrompt('${q.id}')">PLAY NOW</button><button class="btn btn-sm btn-lavender" onclick="openQuizEditor('${q.id}')">EDIT SET</button><button class="btn btn-sm btn-yellow" onclick="addToQueuePrompt('${q.id}')">ADD TO QUEUE</button><button class="btn btn-sm btn-peach" onclick="exportQuiz('${q.id}')">EXPORT</button><button class="btn btn-sm btn-pink" onclick="deleteQuiz('${q.id}')">DELETE</button></div></div>`).join('')}</div>`}<input type="file" id="importQuizInput" accept=".json,.quizora.json" style="display:none;" onchange="handleImportQuizFile(event)">`;
@@ -395,7 +395,7 @@
       reader.readAsText(file);
     }
     function renderClasses(el) {
-      const list = Object.values(STATE.classes);
+      const list = Object.entries(STATE.classes).map(([key, c]) => ({ ...c, id: key }));
       el.innerHTML = `<div class="toolbar"><h2 style="margin:0;">🏫 YOUR CLASSES</h2><button class="btn btn-mint-solid" onclick="openClassEditor()">+ CREATE CLASS</button></div><div class="grid-cards">${list.map(c => { const count = Object.keys(c.students || {}).length; const qList = STATE.queues[c.id] || []; return `<div class="kawaii-card"><div style="display:flex; justify-content:space-between;"><strong>${escapeHtml(c.name)}</strong><span class="badge ${count>=50?'badge-pink':'badge-mint'}">${count}/50</span></div><div style="font-size:0.82rem; color:var(--text-muted);">Queue: ${qList.length} quiz(zes)</div><div style="display:flex; gap:6px; flex-wrap:wrap;"><button class="btn btn-sm btn-blue" onclick="openClassDetail('${c.id}')">Manage Students & Queue</button><button class="btn btn-sm btn-pink" onclick="deleteClass('${c.id}')">Delete</button></div></div>`; }).join('')}</div>`;
     }
     function openClassEditor() { openDynamicModal(`<div class="modal-header"><h2 style="margin:0;">+ Create Class (Max 50 Students)</h2><button class="btn btn-sm btn-pink" onclick="closeModal('dynamicModal')">✕</button></div><label>Class Name</label><input id="newClassName" placeholder="e.g., Grade 5 - Sunshine"><label style="margin-top:10px;">Student Names (one per line, max 50)</label><textarea id="newClassStudents" rows="8" placeholder="Alice\nBob\nCharlie"></textarea><button class="btn btn-mint-solid" style="margin-top:12px; width:100%; justify-content:center;" onclick="saveNewClass()">DONE / CREATE CLASS</button>`); }
@@ -404,7 +404,8 @@
       const lines = document.getElementById('newClassStudents').value.split('\n').map(s => s.trim()).filter(Boolean);
       if (!name) return alert('Enter a class name.'); if (lines.length > 50) return alert('Maximum 50 students per class!');
       const students = {}; lines.forEach((n, i) => { students[i + 1] = { seat: i + 1, name: n }; });
-      const ok = await saveToCloud(`classes/${uid('cls')}`, { id: uid('cls'), name, students, createdAt: Date.now() });
+      const classId = uid('cls');
+      const ok = await saveToCloud(`classes/${classId}`, { id: classId, name, students, createdAt: Date.now() });
       if (ok) closeModal('dynamicModal');
     }
     function openClassDetail(clsId) {
@@ -415,7 +416,7 @@
     async function removeStudent(clsId, seat) { SoundFX.del(); await STATE.db.ref(userPath(`classes/${clsId}/students/${seat}`)).remove(); openClassDetail(clsId); }
     async function deleteClass(clsId) { if (!confirm('Delete this class?')) return; SoundFX.del(); await STATE.db.ref(userPath(`classes/${clsId}`)).remove(); }
     function addToQueuePrompt(quizId) {
-      const classes = Object.values(STATE.classes); if (!classes.length) return alert('Create a class first.');
+      const classes = Object.entries(STATE.classes).map(([key, c]) => ({ ...c, id: key })); if (!classes.length) return alert('Create a class first.');
       const clsName = prompt('Enter exact class name to queue:\n' + classes.map(c => c.name).join(', '));
       const cls = classes.find(c => c.name === clsName); if (!cls) return;
       saveToCloud(`queues/${cls.id}`, [...(STATE.queues[cls.id] || []), { quizId, addedAt: Date.now(), status: 'new' }]);
@@ -431,7 +432,7 @@
       }
     }
     function startLiveQuizPrompt(quizId) {
-      const classes = Object.values(STATE.classes); if (!classes.length) return alert('Create a class first in YOUR CLASSES!');
+      const classes = Object.entries(STATE.classes).map(([key, c]) => ({ ...c, id: key })); if (!classes.length) return alert('Create a class first in YOUR CLASSES!');
       openDynamicModal(`<div class="modal-header"><h2 style="margin:0;">▶ Select Class to Play</h2><button class="btn btn-sm btn-pink" onclick="closeModal('dynamicModal')">✕</button></div>${classes.map(c => `<button class="btn btn-mint" style="width:100%; justify-content:center; margin-bottom:8px;" onclick="launchLiveSession('${quizId}','${c.id}')">${escapeHtml(c.name)} (${Object.keys(c.students||{}).length} students)</button>`).join('')}`);
     }
     async function launchLiveSession(quizId, classId) { SoundFX.start(); await saveToCloud('activeSession', { id: uid('sess'), quizId, classId, currentIndex: 0, status: 'active', locked: false, revealed: false, answers: {}, startedAt: Date.now() }); closeModal('dynamicModal'); openLiveDashboard(); }
