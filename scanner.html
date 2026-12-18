@@ -36,33 +36,53 @@
     <span id="detectedCount">Cards in frame: 0</span>
   </div>
   <script>
-    const CONFIG_KEY = 'quizora_firebase_config';
     let db = null, user = null, activeSession = null, testMode = false;
     const lastSubmitted = {};
-    function logMsg(msg) { document.getElementById('log').textContent = msg; }
-    function toggleTestMode() { testMode = !testMode; document.getElementById('testBtn').textContent = 'Test Mode: ' + (testMode ? 'ON' : 'OFF'); logMsg(testMode ? 'Test mode ON — no scores written.' : 'Live mode ON — scanning submits answers.'); }
+
+    function logMsg(msg) {
+      document.getElementById('log').textContent = msg;
+    }
+
+    function toggleTestMode() {
+      testMode = !testMode;
+      document.getElementById('testBtn').textContent = 'Test Mode: ' + (testMode ? 'ON' : 'OFF');
+      logMsg(testMode ? 'Test mode ON — no scores written.' : 'Live mode ON — scanning submits answers.');
+    }
+
     function initFirebase() {
-      const raw = localStorage.getItem(CONFIG_KEY);
-      if (!raw) return logMsg('No Firebase config found. Open index.html first on this device.');
-      const cfg = JSON.parse(raw);
+      const cfg = {
+        apiKey: "AIzaSyD9bgHBfRJ6guD9de9QkDghSzfOYPHXpVY",
+        authDomain: "quizora-c986c.firebaseapp.com",
+        databaseURL: "https://quizora-c986c-default-rtdb.asia-southeast1.firebasedatabase.app",
+        projectId: "quizora-c986c",
+        storageBucket: "quizora-c986c.firebasestorage.app",
+        messagingSenderId: "647797593171",
+        appId: "1:647797593171:web:edefaca6dbc202f999e2a6"
+      };
       if (!firebase.apps.length) firebase.initializeApp(cfg);
       db = firebase.database();
       firebase.auth().onAuthStateChanged(u => {
         user = u;
-        if (!u) return logMsg('Please sign in via index.html first.');
+        if (!u) return logMsg('Please sign in via index.html first on this device.');
         db.ref(`teachers/${u.uid}/activeSession`).on('value', snap => {
           activeSession = snap.val();
           document.getElementById('statusBadge').textContent = activeSession ? `LIVE Q${activeSession.currentIndex + 1}` : 'No Active Quiz';
         });
       });
     }
+
     async function startCamera() {
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 720 } } });
-        const video = document.getElementById('video'); video.srcObject = stream; await video.play();
+        const video = document.getElementById('video');
+        video.srcObject = stream;
+        await video.play();
         requestAnimationFrame(scanLoop);
-      } catch (e) { logMsg('Camera error: ' + e.message + ' (Requires HTTPS on iPad Safari).'); }
+      } catch (e) {
+        logMsg('Camera error: ' + e.message + ' (Requires HTTPS on iPad Safari).');
+      }
     }
+
     function angleToAnswer(dx, dy) {
       let deg = (Math.atan2(dy, dx) * 180) / Math.PI;
       if (deg < 0) deg += 360;
@@ -71,14 +91,18 @@
       if (deg >= 135 && deg < 225) return 'C';
       return 'B';
     }
+
     const workCanvas = document.createElement('canvas');
     const workCtx = workCanvas.getContext('2d', { willReadFrequently: true });
+
     function scanLoop() {
       const video = document.getElementById('video'), overlay = document.getElementById('overlay');
       if (video.readyState === video.HAVE_ENOUGH_DATA) {
-        workCanvas.width = overlay.width = video.videoWidth; workCanvas.height = overlay.height = video.videoHeight;
+        workCanvas.width = overlay.width = video.videoWidth;
+        workCanvas.height = overlay.height = video.videoHeight;
         workCtx.drawImage(video, 0, 0);
-        const oCtx = overlay.getContext('2d'); oCtx.clearRect(0, 0, overlay.width, overlay.height);
+        const oCtx = overlay.getContext('2d');
+        oCtx.clearRect(0, 0, overlay.width, overlay.height);
         const found = [];
         for (let pass = 0; pass < 8; pass++) {
           const img = workCtx.getImageData(0, 0, workCanvas.width, workCanvas.height);
@@ -89,21 +113,32 @@
             const tl = code.location.topLeftCorner, tr = code.location.topRightCorner;
             const ans = angleToAnswer(tr.x - tl.x, tr.y - tl.y);
             found.push({ seat, ans });
-            oCtx.strokeStyle = '#BFF4D4'; oCtx.lineWidth = 4; oCtx.beginPath();
-            oCtx.moveTo(tl.x, tl.y); oCtx.lineTo(tr.x, tr.y); oCtx.lineTo(code.location.bottomRightCorner.x, code.location.bottomRightCorner.y); oCtx.lineTo(code.location.bottomLeftCorner.x, code.location.bottomLeftCorner.y); oCtx.closePath(); oCtx.stroke();
-            oCtx.fillStyle = '#38C172'; oCtx.font = 'bold 22px Balsamiq Sans'; oCtx.fillText(`#${seat}: ${ans}`, tl.x, Math.max(24, tl.y - 8));
+            oCtx.strokeStyle = '#BFF4D4';
+            oCtx.lineWidth = 4;
+            oCtx.beginPath();
+            oCtx.moveTo(tl.x, tl.y);
+            oCtx.lineTo(tr.x, tr.y);
+            oCtx.lineTo(code.location.bottomRightCorner.x, code.location.bottomRightCorner.y);
+            oCtx.lineTo(code.location.bottomLeftCorner.x, code.location.bottomLeftCorner.y);
+            oCtx.closePath();
+            oCtx.stroke();
+            oCtx.fillStyle = '#38C172';
+            oCtx.font = 'bold 22px Balsamiq Sans';
+            oCtx.fillText(`#${seat}: ${ans}`, tl.x, Math.max(24, tl.y - 8));
             submitAnswer(seat, ans);
           }
           const xs = [code.location.topLeftCorner.x, code.location.topRightCorner.x, code.location.bottomRightCorner.x, code.location.bottomLeftCorner.x];
           const ys = [code.location.topLeftCorner.y, code.location.topRightCorner.y, code.location.bottomRightCorner.y, code.location.bottomLeftCorner.y];
           const minX = Math.max(0, Math.min(...xs) - 10), maxX = Math.min(workCanvas.width, Math.max(...xs) + 10);
           const minY = Math.max(0, Math.min(...ys) - 10), maxY = Math.min(workCanvas.height, Math.max(...ys) + 10);
-          workCtx.fillStyle = '#ffffff'; workCtx.fillRect(minX, minY, maxX - minX, maxY - minY);
+          workCtx.fillStyle = '#ffffff';
+          workCtx.fillRect(minX, minY, maxX - minX, maxY - minY);
         }
         document.getElementById('detectedCount').textContent = `Cards in frame: ${found.length}`;
       }
       requestAnimationFrame(scanLoop);
     }
+
     function submitAnswer(seat, ans) {
       if (testMode || !activeSession || activeSession.locked || !user) return;
       const key = `${activeSession.id}_${activeSession.currentIndex}_${seat}`;
@@ -112,6 +147,7 @@
       db.ref(`teachers/${user.uid}/activeSession/answers/${activeSession.currentIndex}/${seat}`).set(ans);
       logMsg(`Saved Card #${seat} → ${ans}`);
     }
+
     window.addEventListener('DOMContentLoaded', initFirebase);
   </script>
 </body>
